@@ -32,6 +32,14 @@
             android:name=".ContactsActivity"
             android:exported="false" />
 
+        <activity
+            android:name=".ContactsActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".FallAlertActivity"
+            android:exported="false" />
+
     </application>
 
 </manifest>

@@ -38,6 +38,12 @@ class MainActivity : AppCompatActivity() {
         tvStatusTitle = findViewById(R.id.tvStatusTitle)
         tvStatusMessage = findViewById(R.id.tvStatusMessage)
 
+        val btnSimulateFall = findViewById<Button>(R.id.btnSimulateFall)
+        btnSimulateFall.setOnClickListener {
+            val intent = Intent(this, FallAlertActivity::class.java)
+            startActivity(intent)
+        }
+
         val btnContact = findViewById<Button>(R.id.btnContact)
         btnContact.setOnClickListener {
             val intent = Intent(this, ContactsActivity::class.java)
@@ -53,16 +59,28 @@ class MainActivity : AppCompatActivity() {
         refreshStatus()
     }
 
-    // Actualizeaza starea de fiecare data cand revenim din ecranul de contacte
     override fun onResume() {
         super.onResume()
         refreshStatus()
     }
 
     private fun refreshStatus() {
-        val prefs = getSharedPreferences("SafeStepContacts", MODE_PRIVATE)
-        val savedContacts = prefs.getString("contacts", null)
-        val responsibleName = prefs.getString("responsible_name", "") ?: ""
+        val statusPrefs = getSharedPreferences("SafeStepStatus", MODE_PRIVATE)
+        val lastConfirmedTime = statusPrefs.getString("last_confirmed_time", "") ?: ""
+        val justConfirmed = statusPrefs.getBoolean("just_confirmed", false)
+
+        if (justConfirmed) {
+            statusPrefs.edit().putBoolean("just_confirmed", false).apply()
+            updateStatus(
+                AppStatus.SAFE,
+                "Ai confirmat că ești în siguranță la ora $lastConfirmedTime."
+            )
+            return
+        }
+
+        val contactPrefs = getSharedPreferences("SafeStepContacts", MODE_PRIVATE)
+        val savedContacts = contactPrefs.getString("contacts", null)
+        val responsibleName = contactPrefs.getString("responsible_name", "") ?: ""
 
         val hasContacts = try {
             savedContacts != null && JSONArray(savedContacts).length() > 0
@@ -71,21 +89,25 @@ class MainActivity : AppCompatActivity() {
         }
 
         if (hasContacts) {
-            val extraInfo = if (responsibleName.isNotEmpty()) {
+            val responsibleInfo = if (responsibleName.isNotEmpty()) {
                 " Responsabil: $responsibleName."
+            } else {
+                ""
+            }
+            val confirmInfo = if (lastConfirmedTime.isNotEmpty()) {
+                " Ultima confirmare: $lastConfirmedTime."
             } else {
                 ""
             }
             updateStatus(
                 AppStatus.SAFE,
-                "Monitorizarea este activă. Nu au fost detectate căderi.$extraInfo"
+                "Monitorizarea este activă.$responsibleInfo$confirmInfo"
             )
         } else {
             updateStatus(AppStatus.NO_CONTACT)
         }
     }
 
-    // Actualizeaza culorile, indicatorul si mesajul in functie de starea curenta
     fun updateStatus(status: AppStatus, customMessage: String? = null) {
         val title: String
         val message: String
@@ -123,7 +145,6 @@ class MainActivity : AppCompatActivity() {
         tvStatusTitle.setTextColor(accentColor)
         tvStatusMessage.text = message
 
-        // Stilizeaza chenarul de stare cu colturi rotunjite si margine colorata
         val cardBackground = GradientDrawable().apply {
             shape = GradientDrawable.RECTANGLE
             cornerRadius = dpToPx(16).toFloat()
@@ -132,7 +153,6 @@ class MainActivity : AppCompatActivity() {
         }
         llStatusContainer.background = cardBackground
 
-        // Stilizeaza bulina indicatorului de stare
         val dotBackground = GradientDrawable().apply {
             shape = GradientDrawable.OVAL
             setColor(accentColor)
