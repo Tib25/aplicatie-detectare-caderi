@@ -16,7 +16,7 @@
         android:textSize="48sp"
         android:textStyle="bold"
         android:textColor="#183B5B"
-        android:layout_marginTop="95dp"/>
+        android:layout_marginTop="48dp"/>
 
     <TextView
         android:layout_width="wrap_content"
@@ -24,7 +24,48 @@
         android:text="Bună ziua!"
         android:textSize="28sp"
         android:textColor="#347B83"
-        android:layout_marginTop="12dp"/>
+        android:layout_marginTop="8dp"/>
+
+    <!-- Card indicator de stare -->
+    <LinearLayout
+        android:id="@+id/llStatusContainer"
+        android:layout_width="320dp"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp"
+        android:layout_marginTop="24dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <View
+                android:id="@+id/viewStatusDot"
+                android:layout_width="14dp"
+                android:layout_height="14dp"
+                android:layout_marginEnd="10dp"/>
+
+            <TextView
+                android:id="@+id/tvStatusTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Stare: În siguranță"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:textColor="#183B5B"/>
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvStatusMessage"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Monitorizarea este pregătită."
+            android:textSize="16sp"
+            android:textColor="#334E68"
+            android:layout_marginTop="6dp"/>
+    </LinearLayout>
 
     <Space
         android:layout_width="match_parent"
@@ -34,18 +75,18 @@
     <Button
         android:id="@+id/btnContact"
         android:layout_width="320dp"
-        android:layout_height="85dp"
+        android:layout_height="80dp"
         android:layout_gravity="center"
         android:text="Persoane de contact"
         android:textSize="23sp"
         android:textAllCaps="false"
         android:backgroundTint="#347FA8"
-        android:layout_marginBottom="28dp"/>
+        android:layout_marginBottom="20dp"/>
 
     <Button
         android:id="@+id/btnSettings"
         android:layout_width="320dp"
-        android:layout_height="85dp"
+        android:layout_height="80dp"
         android:layout_gravity="center"
         android:text="Setări"
         android:textSize="23sp"
