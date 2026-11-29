@@ -20,7 +20,8 @@ class ContactsActivity : AppCompatActivity() {
     private lateinit var llContacts: LinearLayout //containerul in care afisam contactele
     private lateinit var etSearchContact: EditText //campul in care utilizatorul cauta persoane
 
-    private val contacts = mutableListOf<Contact>() //cream o lista in care pastram toate persoanele de contact
+    private val contacts =
+        mutableListOf<Contact>() //cream o lista in care pastram toate persoanele de contact
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -43,7 +44,8 @@ class ContactsActivity : AppCompatActivity() {
         etSearchContact.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(
                 s: CharSequence?, start: Int, count: Int, after: Int
-            ) {} //adaugam un mecanism care detecteaza modificarile efectuate in bara de cautare
+            ) {
+            } //adaugam un mecanism care detecteaza modificarile efectuate in bara de cautare
 
             override fun onTextChanged(
                 s: CharSequence?, start: Int, before: Int, count: Int
@@ -55,15 +57,15 @@ class ContactsActivity : AppCompatActivity() {
         })
     }
 
-    //functie ce se ocupa de afisarea si filtrarea persoanelor de contact
+    // functie ce se ocupa de afisarea si filtrarea persoanelor de contact
     private fun displayContacts(search: String = "") {
-        llContacts.removeAllViews() //sterge elementele afisate anterior pentru a putea construi din nou lista actualizata
+        llContacts.removeAllViews()
 
-        val filteredContacts = contacts.filter {
-            it.name.contains(search, ignoreCase = true)
-        } //filtreaza lista si păstreaza doar persoanele ale caror nume contin textul cautat
+        val filteredContacts = contacts
+            .filter { it.name.contains(search, ignoreCase = true) }
+            .sortedByDescending { it.isResponsible } // responsabilul apare primul in lista
 
-        if (filteredContacts.isEmpty()) { //daca lista e goala afisam un mesaj
+        if (filteredContacts.isEmpty()) {
             val emptyText = TextView(this).apply {
                 text = if (search.isEmpty()) {
                     "Nu ai încă persoane de contact."
@@ -74,20 +76,24 @@ class ContactsActivity : AppCompatActivity() {
                 gravity = Gravity.CENTER
                 setPadding(16, 32, 16, 32)
             }
-            llContacts.addView(emptyText) //adauga mesajul in interfata
+            llContacts.addView(emptyText)
         }
 
-        filteredContacts.forEach { contact -> //parcurge fiecare contact gasit in urma filtrarii
+        filteredContacts.forEach { contact ->
             val contactButton = Button(this).apply {
-                //creeaza un buton pentru fiecare persoana in care afiseaza numele si numarul de telefon
-                text = "${contact.name}\n${contact.phone}"
+                text = if (contact.isResponsible) {
+                    "★ ${contact.name} (Responsabil)\n${contact.phone}"
+                } else {
+                    "${contact.name}\n${contact.phone}"
+                }
                 textSize = 16f
                 gravity = Gravity.CENTER_VERTICAL
                 isAllCaps = false
 
+                val bgColor = if (contact.isResponsible) "#C3E0F7" else "#DCEAF5"
                 setBackgroundTintList(
                     android.content.res.ColorStateList.valueOf(
-                        android.graphics.Color.parseColor("#DCEAF5")
+                        android.graphics.Color.parseColor(bgColor)
                     )
                 )
 
@@ -97,31 +103,31 @@ class ContactsActivity : AppCompatActivity() {
 
                 setOnClickListener {
                     showContactDetails(contact)
-                } //la apasarea unui contact deschide fereastra cu detaliile persoanei respective
+                }
             }
 
             val params = LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT
-            ) //stabileste dimensiunile butonului
+            )
             params.bottomMargin = 8
 
-            llContacts.addView(contactButton, params) //adauga butonul contactului in lista vizibila
+            llContacts.addView(contactButton, params)
         }
     }
 
-    //functie ce gestioneaza adaugarea si editarea persoanelor de contact
+    // functie ce gestioneaza adaugarea si editarea persoanelor de contact
     private fun showContactDialog(contact: Contact? = null) {
         val layout = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(40, 16, 40, 0)
-        } //creeaza un container vertical in care vor fi introduse câmpurile formularului
+        }
 
         val nameInput = EditText(this).apply {
             hint = "Nume și prenume"
             setSingleLine(true)
             setText(contact?.name ?: "")
-        } //Creează câmpul pentru numele persoanei
+        }
 
         val phoneInput = EditText(this).apply {
             hint = "Număr de telefon (10 cifre)"
@@ -131,21 +137,29 @@ class ContactsActivity : AppCompatActivity() {
             )
             setSingleLine(true)
             setText(contact?.phone ?: "")
-        } //Creează câmpul pentru numărul de telefon și afișează tastatura numerică
+        }
 
-        layout.addView(nameInput) //adaugam campul pentru nume in formular
-        layout.addView(phoneInput) //adaugam campul pentru nr de tel in formular
+        val responsibleCheckBox = CheckBox(this).apply {
+            text = "Setează ca responsabil principal"
+            // Daca nu exista inca niciun responsabil, bifam automat la adaugare
+            isChecked = contact?.isResponsible ?: contacts.none { it.isResponsible }
+            setPadding(0, 12, 0, 8)
+        }
+
+        layout.addView(nameInput)
+        layout.addView(phoneInput)
+        layout.addView(responsibleCheckBox)
 
         val errorMessage = TextView(this).apply {
             textSize = 12f
             setTextColor(android.graphics.Color.parseColor("#D94343"))
             visibility = android.view.View.GONE
             setPadding(4, 4, 4, 8)
-        } //Creează un câmp pentru afișarea mesajelor de eroare, cu text roșu ce initial e ascuns
+        }
 
-        layout.addView(errorMessage) //Adaugă mesajul de eroare sub câmpurile formularului
+        layout.addView(errorMessage)
 
-        val dialog = AlertDialog.Builder(this) //Construiește fereastra de dialog
+        val dialog = AlertDialog.Builder(this)
             .setTitle(if (contact == null) "Adaugă persoană" else "Editează persoana")
             .setView(layout)
             .setPositiveButton("Salvează", null)
@@ -153,10 +167,9 @@ class ContactsActivity : AppCompatActivity() {
             .create()
 
         dialog.setOnShowListener {
-            dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener { //Setează acțiunea butonului Salvează atunci când este apăsat
-                val name = nameInput.text.toString().trim() //preia textul de la nume si elimina spatiile de la inceput si final
-                val phone = phoneInput.text.toString().trim() //la fel ca la nume
-
+            dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
+                val name = nameInput.text.toString().trim()
+                val phone = phoneInput.text.toString().trim()
 
                 if (name.isEmpty() && phone.isEmpty()) {
                     errorMessage.text = "Completați câmpurile obligatorii."
@@ -166,17 +179,15 @@ class ContactsActivity : AppCompatActivity() {
                         errorMessage.visibility = android.view.View.GONE
                     }, 3000)
 
-                    return@setOnClickListener //Oprește executarea acțiunii de salvare, deoarece datele nu sunt valide
+                    return@setOnClickListener
                 }
 
                 if (name.isEmpty()) {
-
                     nameInput.backgroundTintList =
                         android.content.res.ColorStateList.valueOf(
                             android.graphics.Color.parseColor("#D94343")
                         )
                     errorMessage.text = "Introduceți numele persoanei."
-
                     errorMessage.visibility = android.view.View.VISIBLE
 
                     android.os.Handler(mainLooper).postDelayed({
@@ -187,14 +198,12 @@ class ContactsActivity : AppCompatActivity() {
                 }
 
                 if (!phone.matches(Regex("^0[0-9]{9}$"))) {
-
                     phoneInput.backgroundTintList =
                         android.content.res.ColorStateList.valueOf(
                             android.graphics.Color.parseColor("#D94343")
                         )
                     errorMessage.text =
                         "Numărul trebuie să conțină 10 cifre și să înceapă cu 0."
-
                     errorMessage.visibility = android.view.View.VISIBLE
 
                     android.os.Handler(mainLooper).postDelayed({
@@ -204,17 +213,29 @@ class ContactsActivity : AppCompatActivity() {
                     return@setOnClickListener
                 }
 
-                if (contact == null) { //Creează un contact nou cu ID unic, nume și număr de telefon și îl adaugă în listă
+                val isResponsible = responsibleCheckBox.isChecked
+
+                // Daca aceasta persoana devine responsabil, scoatem marcajul de la ceilalti
+                if (isResponsible) {
+                    for (i in contacts.indices) {
+                        if (contacts[i].isResponsible) {
+                            contacts[i] = contacts[i].copy(isResponsible = false)
+                        }
+                    }
+                }
+
+                if (contact == null) {
                     contacts.add(
-                        Contact(UUID.randomUUID().toString(), name, phone)
+                        Contact(UUID.randomUUID().toString(), name, phone, isResponsible)
                     )
-                } else { //Dacă este vorba despre editare, caută poziția contactului existent în listă, folosind ID-ul său
+                } else {
                     val index = contacts.indexOfFirst { it.id == contact.id }
 
                     if (index != -1) {
                         contacts[index] = contact.copy(
                             name = name,
-                            phone = phone
+                            phone = phone,
+                            isResponsible = isResponsible
                         )
                     }
                 }
@@ -229,11 +250,13 @@ class ContactsActivity : AppCompatActivity() {
         dialog.show()
     }
 
-    //functie ce afișează informațiile unei persoane atunci când utilizatorul apasă pe contactul respectiv
+    // functie ce afiseaza informatiile unei persoane atunci cand utilizatorul apasa pe contactul respectiv
     private fun showContactDetails(contact: Contact) {
-        AlertDialog.Builder(this) //Creează o fereastră care afișează numele și numărul de telefon al persoanei
+        val roleInfo = if (contact.isResponsible) "\nRol: Responsabil principal" else ""
+
+        AlertDialog.Builder(this)
             .setTitle(contact.name)
-            .setMessage("Număr de telefon: ${contact.phone}")
+            .setMessage("Număr de telefon: ${contact.phone}$roleInfo")
             .setPositiveButton("Editează") { _, _ ->
                 showContactDialog(contact)
             }
@@ -243,14 +266,12 @@ class ContactsActivity : AppCompatActivity() {
             .apply {
                 setOnShowListener {
                     getButton(AlertDialog.BUTTON_NEUTRAL).apply {
-
-                        // Culoarea roșie a butonului Șterge
                         setTextColor(
                             android.graphics.Color.parseColor("#D94343")
                         )
 
                         setOnClickListener {
-                            AlertDialog.Builder(this@ContactsActivity)//Creează o nouă fereastră pentru confirmarea ștergerii.
+                            AlertDialog.Builder(this@ContactsActivity)
                                 .setTitle("Ștergere contact")
                                 .setMessage("Sigur dorești să ștergi?")
                                 .setNegativeButton("Anulează", null)
@@ -269,25 +290,30 @@ class ContactsActivity : AppCompatActivity() {
             }
     }
 
-    //functie ce salvează contactele pentru ca acestea să nu dispară după închiderea aplicației
+    // functie ce salveaza contactele si numarul responsabilului principal
     private fun saveContacts() {
-        val array = JSONArray() //Creează un array JSON în care vom introduce toate persoanele de contact
+        val array = JSONArray()
 
         contacts.forEach { contact ->
-            val obj = JSONObject() //Creează un obiect JSON pentru contactul curent
+            val obj = JSONObject()
             obj.put("id", contact.id)
             obj.put("name", contact.name)
             obj.put("phone", contact.phone)
+            obj.put("isResponsible", contact.isResponsible)
             array.put(obj)
         }
 
-        getSharedPreferences("SafeStepContacts", MODE_PRIVATE) //accesează memoria locală a aplicației folosind spațiul de stocare
+        val responsible = contacts.firstOrNull { it.isResponsible }
+
+        getSharedPreferences("SafeStepContacts", MODE_PRIVATE)
             .edit()
             .putString("contacts", array.toString())
+            .putString("responsible_name", responsible?.name ?: "")
+            .putString("responsible_phone", responsible?.phone ?: "")
             .apply()
     }
 
-    //funcție ce încarcă persoanele salvate anterior
+    // functie ce incarca persoanele salvate anterior
     private fun loadContacts() {
         val savedData = getSharedPreferences(
             "SafeStepContacts",
@@ -304,7 +330,8 @@ class ContactsActivity : AppCompatActivity() {
                     Contact(
                         obj.getString("id"),
                         obj.getString("name"),
-                        obj.getString("phone")
+                        obj.getString("phone"),
+                        obj.optBoolean("isResponsible", false)
                     )
                 )
             }
