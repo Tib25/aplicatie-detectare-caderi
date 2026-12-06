@@ -17,7 +17,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Senzori și Permisiuni"
+            android:text="Senzori și Detecție"
             android:textSize="30sp"
             android:textStyle="bold"
             android:textColor="#183B5B"
@@ -52,9 +52,9 @@
                 android:layout_marginTop="6dp"/>
         </LinearLayout>
 
-        <!-- Card disponibilitate senzori hardware -->
+        <!-- Card detectie automata cadere + prag acceleratie -->
         <LinearLayout
-            android:id="@+id/llHardwareCard"
+            android:id="@+id/llDetectionCard"
             android:layout_width="320dp"
             android:layout_height="wrap_content"
             android:orientation="vertical"
@@ -64,28 +64,98 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Senzori pe dispozitiv"
+                android:text="Detecție automată"
                 android:textSize="20sp"
                 android:textStyle="bold"
                 android:textColor="#183B5B"/>
 
             <TextView
-                android:id="@+id/tvAccelerometerAvailability"
+                android:id="@+id/tvDetectionStatus"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Accelerometru: verificare..."
+                android:text="Monitorizare activă"
                 android:textSize="16sp"
-                android:textColor="#334E68"
-                android:layout_marginTop="8dp"/>
+                android:textStyle="bold"
+                android:textColor="#2E7D32"
+                android:layout_marginTop="6dp"/>
 
             <TextView
-                android:id="@+id/tvGyroscopeAvailability"
+                android:id="@+id/tvCurrentThreshold"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Giroscop: verificare..."
-                android:textSize="16sp"
+                android:text="Prag accelerație: 18.0 m/s² | Giroscop: 2.5 rad/s"
+                android:textSize="14sp"
+                android:textColor="#334E68"
+                android:layout_marginTop="6dp"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="10dp"
+                android:layout_marginBottom="10dp">
+
+                <Button
+                    android:id="@+id/btnThresholdLow"
+                    android:layout_width="0dp"
+                    android:layout_height="46dp"
+                    android:layout_weight="1"
+                    android:text="14 m/s²"
+                    android:textSize="13sp"
+                    android:textAllCaps="false"
+                    android:padding="0dp"
+                    android:layout_marginEnd="6dp"/>
+
+                <Button
+                    android:id="@+id/btnThresholdMedium"
+                    android:layout_width="0dp"
+                    android:layout_height="46dp"
+                    android:layout_weight="1"
+                    android:text="18 m/s²"
+                    android:textSize="13sp"
+                    android:textAllCaps="false"
+                    android:padding="0dp"
+                    android:layout_marginEnd="6dp"/>
+
+                <Button
+                    android:id="@+id/btnThresholdHigh"
+                    android:layout_width="0dp"
+                    android:layout_height="46dp"
+                    android:layout_weight="1"
+                    android:text="24 m/s²"
+                    android:textSize="13sp"
+                    android:textAllCaps="false"
+                    android:padding="0dp"/>
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvSuddenMovementStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Mișcare bruscă (acc.): Normal"
+                android:textSize="15sp"
                 android:textColor="#334E68"
                 android:layout_marginTop="4dp"/>
+
+            <TextView
+                android:id="@+id/tvOrientationChangeStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Schimbare orientare (giro.): Normal"
+                android:textSize="15sp"
+                android:textColor="#334E68"
+                android:layout_marginTop="4dp"/>
+
+            <Button
+                android:id="@+id/btnToggleDetection"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:text="Oprește detecția"
+                android:textSize="16sp"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#C77700"
+                android:layout_marginTop="12dp"/>
         </LinearLayout>
 
         <!-- Card valori live accelerometru -->
@@ -150,7 +220,7 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:padding="16dp"
-            android:layout_marginBottom="24dp">
+            android:layout_marginBottom="16dp">
 
             <TextView
                 android:layout_width="wrap_content"
@@ -196,6 +266,42 @@
                 android:textStyle="bold"
                 android:textColor="#183B5B"
                 android:layout_marginTop="8dp"/>
+        </LinearLayout>
+
+        <!-- Card disponibilitate senzori hardware -->
+        <LinearLayout
+            android:id="@+id/llHardwareCard"
+            android:layout_width="320dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:layout_marginBottom="24dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Senzori pe dispozitiv"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:textColor="#183B5B"/>
+
+            <TextView
+                android:id="@+id/tvAccelerometerAvailability"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Accelerometru: verificare..."
+                android:textSize="16sp"
+                android:textColor="#334E68"
+                android:layout_marginTop="8dp"/>
+
+            <TextView
+                android:id="@+id/tvGyroscopeAvailability"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Giroscop: verificare..."
+                android:textSize="16sp"
+                android:textColor="#334E68"
+                android:layout_marginTop="4dp"/>
         </LinearLayout>
 
         <Button
