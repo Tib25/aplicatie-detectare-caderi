@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/fallAlertRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:background="#FDECEA"
+    android:padding="28dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Posibilă cădere detectată!"
+        android:textSize="32sp"
+        android:textStyle="bold"
+        android:textColor="#C62828"
+        android:gravity="center"/>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Dacă ești în siguranță, apasă butonul de mai jos pentru a anula alerta."
+        android:textSize="20sp"
+        android:textColor="#334E68"
+        android:gravity="center"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="48dp"/>
+
+    <Button
+        android:id="@+id/btnImFine"
+        android:layout_width="320dp"
+        android:layout_height="110dp"
+        android:text="Sunt bine"
+        android:textSize="30sp"
+        android:textStyle="bold"
+        android:textAllCaps="false"
+        android:backgroundTint="#2E7D32"/>
+
+</LinearLayout>
