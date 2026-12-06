@@ -95,7 +95,7 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:padding="16dp"
-            android:layout_marginBottom="24dp">
+            android:layout_marginBottom="16dp">
 
             <TextView
                 android:layout_width="wrap_content"
@@ -137,6 +137,61 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Magnitudine totală: 0.00 m/s²"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="#183B5B"
+                android:layout_marginTop="8dp"/>
+        </LinearLayout>
+
+        <!-- Card valori live giroscop -->
+        <LinearLayout
+            android:id="@+id/llGyroscopeCard"
+            android:layout_width="320dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:layout_marginBottom="24dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Giroscop (live)"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:textColor="#183B5B"/>
+
+            <TextView
+                android:id="@+id/tvGyroX"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Axa X: 0.00 rad/s"
+                android:textSize="16sp"
+                android:textColor="#334E68"
+                android:layout_marginTop="8dp"/>
+
+            <TextView
+                android:id="@+id/tvGyroY"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Axa Y: 0.00 rad/s"
+                android:textSize="16sp"
+                android:textColor="#334E68"
+                android:layout_marginTop="4dp"/>
+
+            <TextView
+                android:id="@+id/tvGyroZ"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Axa Z: 0.00 rad/s"
+                android:textSize="16sp"
+                android:textColor="#334E68"
+                android:layout_marginTop="4dp"/>
+
+            <TextView
+                android:id="@+id/tvGyroMagnitude"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Viteză rotație totală: 0.00 rad/s"
                 android:textSize="16sp"
                 android:textStyle="bold"
                 android:textColor="#183B5B"

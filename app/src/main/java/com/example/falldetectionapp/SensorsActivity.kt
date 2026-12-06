@@ -31,6 +31,7 @@ class SensorsActivity : AppCompatActivity(), SensorEventListener {
     private lateinit var llPermissionCard: LinearLayout
     private lateinit var llHardwareCard: LinearLayout
     private lateinit var llAccelerometerCard: LinearLayout
+    private lateinit var llGyroscopeCard: LinearLayout
     private lateinit var tvPermissionTitle: TextView
     private lateinit var tvPermissionStatus: TextView
     private lateinit var tvAccelerometerAvailability: TextView
@@ -39,10 +40,15 @@ class SensorsActivity : AppCompatActivity(), SensorEventListener {
     private lateinit var tvAccY: TextView
     private lateinit var tvAccZ: TextView
     private lateinit var tvAccMagnitude: TextView
+    private lateinit var tvGyroX: TextView
+    private lateinit var tvGyroY: TextView
+    private lateinit var tvGyroZ: TextView
+    private lateinit var tvGyroMagnitude: TextView
     private lateinit var btnRequestPermission: Button
 
     private lateinit var sensorManager: SensorManager
     private var accelerometer: Sensor? = null
+    private var gyroscope: Sensor? = null
 
     private val requestPermissionLauncher = registerForActivityResult(
         ActivityResultContracts.RequestPermission()
@@ -73,6 +79,7 @@ class SensorsActivity : AppCompatActivity(), SensorEventListener {
         llPermissionCard = findViewById(R.id.llPermissionCard)
         llHardwareCard = findViewById(R.id.llHardwareCard)
         llAccelerometerCard = findViewById(R.id.llAccelerometerCard)
+        llGyroscopeCard = findViewById(R.id.llGyroscopeCard)
         tvPermissionTitle = findViewById(R.id.tvPermissionTitle)
         tvPermissionStatus = findViewById(R.id.tvPermissionStatus)
         tvAccelerometerAvailability = findViewById(R.id.tvAccelerometerAvailability)
@@ -81,6 +88,10 @@ class SensorsActivity : AppCompatActivity(), SensorEventListener {
         tvAccY = findViewById(R.id.tvAccY)
         tvAccZ = findViewById(R.id.tvAccZ)
         tvAccMagnitude = findViewById(R.id.tvAccMagnitude)
+        tvGyroX = findViewById(R.id.tvGyroX)
+        tvGyroY = findViewById(R.id.tvGyroY)
+        tvGyroZ = findViewById(R.id.tvGyroZ)
+        tvGyroMagnitude = findViewById(R.id.tvGyroMagnitude)
         btnRequestPermission = findViewById(R.id.btnRequestPermission)
 
         val btnOpenAppSettings = findViewById<Button>(R.id.btnOpenAppSettings)
@@ -104,9 +115,11 @@ class SensorsActivity : AppCompatActivity(), SensorEventListener {
 
         sensorManager = getSystemService(SENSOR_SERVICE) as SensorManager
         accelerometer = sensorManager.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)
+        gyroscope = sensorManager.getDefaultSensor(Sensor.TYPE_GYROSCOPE)
 
         styleCard(llHardwareCard, Color.parseColor("#FFFFFF"), Color.parseColor("#347FA8"))
         styleCard(llAccelerometerCard, Color.parseColor("#FFFFFF"), Color.parseColor("#347FA8"))
+        styleCard(llGyroscopeCard, Color.parseColor("#FFFFFF"), Color.parseColor("#347FA8"))
 
         checkHardwareSensors()
         updatePermissionUI()
@@ -116,7 +129,7 @@ class SensorsActivity : AppCompatActivity(), SensorEventListener {
         super.onResume()
         updatePermissionUI()
 
-        // Porneste citirea datelor de la accelerometru cand ecranul este activ
+        // Porneste citirea datelor de la accelerometru
         accelerometer?.let { sensor ->
             sensorManager.registerListener(this, sensor, SensorManager.SENSOR_DELAY_UI)
         } ?: run {
@@ -125,25 +138,49 @@ class SensorsActivity : AppCompatActivity(), SensorEventListener {
             tvAccZ.text = "-"
             tvAccMagnitude.text = "Magnitudine totală: -"
         }
+
+        // Porneste citirea datelor de la giroscop
+        gyroscope?.let { sensor ->
+            sensorManager.registerListener(this, sensor, SensorManager.SENSOR_DELAY_UI)
+        } ?: run {
+            tvGyroX.text = "Giroscop indisponibil"
+            tvGyroY.text = "-"
+            tvGyroZ.text = "-"
+            tvGyroMagnitude.text = "Viteză rotație totală: -"
+        }
     }
 
     override fun onPause() {
         super.onPause()
-        // Opreste citirea senzorilor cand utilizatorul paraseste ecranul
+        // Opreste citirea tuturor senzorilor cand ecranul nu mai este vizibil
         sensorManager.unregisterListener(this)
     }
 
     override fun onSensorChanged(event: SensorEvent?) {
-        if (event?.sensor?.type == Sensor.TYPE_ACCELEROMETER) {
-            val x = event.values[0]
-            val y = event.values[1]
-            val z = event.values[2]
-            val magnitude = sqrt(x * x + y * y + z * z)
+        when (event?.sensor?.type) {
+            Sensor.TYPE_ACCELEROMETER -> {
+                val x = event.values[0]
+                val y = event.values[1]
+                val z = event.values[2]
+                val magnitude = sqrt(x * x + y * y + z * z)
 
-            tvAccX.text = String.format(Locale.US, "Axa X: %.2f m/s²", x)
-            tvAccY.text = String.format(Locale.US, "Axa Y: %.2f m/s²", y)
-            tvAccZ.text = String.format(Locale.US, "Axa Z: %.2f m/s²", z)
-            tvAccMagnitude.text = String.format(Locale.US, "Magnitudine totală: %.2f m/s²", magnitude)
+                tvAccX.text = String.format(Locale.US, "Axa X: %.2f m/s²", x)
+                tvAccY.text = String.format(Locale.US, "Axa Y: %.2f m/s²", y)
+                tvAccZ.text = String.format(Locale.US, "Axa Z: %.2f m/s²", z)
+                tvAccMagnitude.text = String.format(Locale.US, "Magnitudine totală: %.2f m/s²", magnitude)
+            }
+
+            Sensor.TYPE_GYROSCOPE -> {
+                val x = event.values[0]
+                val y = event.values[1]
+                val z = event.values[2]
+                val magnitude = sqrt(x * x + y * y + z * z)
+
+                tvGyroX.text = String.format(Locale.US, "Axa X: %.2f rad/s", x)
+                tvGyroY.text = String.format(Locale.US, "Axa Y: %.2f rad/s", y)
+                tvGyroZ.text = String.format(Locale.US, "Axa Z: %.2f rad/s", z)
+                tvGyroMagnitude.text = String.format(Locale.US, "Viteză rotație totală: %.2f rad/s", magnitude)
+            }
         }
     }
 
@@ -153,7 +190,7 @@ class SensorsActivity : AppCompatActivity(), SensorEventListener {
 
     private fun checkHardwareSensors() {
         val hasAccelerometer = accelerometer != null
-        val hasGyroscope = sensorManager.getDefaultSensor(Sensor.TYPE_GYROSCOPE) != null
+        val hasGyroscope = gyroscope != null
 
         tvAccelerometerAvailability.text = if (hasAccelerometer) {
             "Accelerometru: Disponibil"
@@ -203,6 +240,8 @@ class SensorsActivity : AppCompatActivity(), SensorEventListener {
             styleCard(llPermissionCard, Color.parseColor("#E6F4EA"), Color.parseColor("#2E7D32"))
             btnRequestPermission.isEnabled = false
             btnRequestPermission.text = "Permisiune activă"
+            btnRequestPermission.setTextColor(Color.WHITE)
+            btnRequestPermission.alpha = 0.7f
         } else {
             tvPermissionTitle.text = "Permisiune necesară"
             tvPermissionTitle.setTextColor(Color.parseColor("#C77700"))
@@ -210,6 +249,8 @@ class SensorsActivity : AppCompatActivity(), SensorEventListener {
             styleCard(llPermissionCard, Color.parseColor("#FFF4E5"), Color.parseColor("#C77700"))
             btnRequestPermission.isEnabled = true
             btnRequestPermission.text = "Acordă permisiunea"
+            btnRequestPermission.setTextColor(Color.WHITE)
+            btnRequestPermission.alpha = 1.0f
         }
     }
 
