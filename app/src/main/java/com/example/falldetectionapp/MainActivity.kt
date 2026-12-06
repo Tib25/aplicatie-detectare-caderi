@@ -44,6 +44,12 @@ class MainActivity : AppCompatActivity() {
             startActivity(intent)
         }
 
+        val btnSensors = findViewById<Button>(R.id.btnSensors)
+        btnSensors.setOnClickListener {
+            val intent = Intent(this, SensorsActivity::class.java)
+            startActivity(intent)
+        }
+
         val btnContact = findViewById<Button>(R.id.btnContact)
         btnContact.setOnClickListener {
             val intent = Intent(this, ContactsActivity::class.java)
