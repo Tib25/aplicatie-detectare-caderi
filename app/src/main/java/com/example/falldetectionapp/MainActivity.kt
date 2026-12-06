@@ -40,8 +40,7 @@ class MainActivity : AppCompatActivity() {
 
         val btnSimulateFall = findViewById<Button>(R.id.btnSimulateFall)
         btnSimulateFall.setOnClickListener {
-            val intent = Intent(this, FallAlertActivity::class.java)
-            startActivity(intent)
+            simulateFall()
         }
 
         val btnSensors = findViewById<Button>(R.id.btnSensors)
@@ -70,16 +69,36 @@ class MainActivity : AppCompatActivity() {
         refreshStatus()
     }
 
+    // Functie dedicata pentru simularea unei caderi si declansarea ecranului de alerta
+    private fun simulateFall() {
+        updateStatus(AppStatus.POSSIBLE_FALL)
+        val intent = Intent(this, FallAlertActivity::class.java).apply {
+            putExtra(FallAlertActivity.EXTRA_IS_SIMULATION, true)
+        }
+        startActivity(intent)
+    }
+
     private fun refreshStatus() {
         val statusPrefs = getSharedPreferences("SafeStepStatus", MODE_PRIVATE)
         val lastConfirmedTime = statusPrefs.getString("last_confirmed_time", "") ?: ""
         val justConfirmed = statusPrefs.getBoolean("just_confirmed", false)
+        val alertSent = statusPrefs.getBoolean("alert_sent", false)
+        val lastAlertTime = statusPrefs.getString("last_alert_time", "") ?: ""
 
         if (justConfirmed) {
             statusPrefs.edit().putBoolean("just_confirmed", false).apply()
             updateStatus(
                 AppStatus.SAFE,
-                "Ai confirmat că ești în siguranță la ora $lastConfirmedTime."
+                "Alertă anulată. Ai confirmat că ești în siguranță la ora $lastConfirmedTime."
+            )
+            return
+        }
+
+        if (alertSent) {
+            statusPrefs.edit().putBoolean("alert_sent", false).apply()
+            updateStatus(
+                AppStatus.ALERT_SENT,
+                "Persoana responsabilă a fost notificată la ora $lastAlertTime."
             )
             return
         }

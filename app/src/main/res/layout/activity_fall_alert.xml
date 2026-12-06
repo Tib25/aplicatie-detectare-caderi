@@ -5,37 +5,99 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:gravity="center"
+    android:gravity="center_horizontal"
     android:background="#FDECEA"
-    android:padding="28dp">
+    android:padding="24dp">
 
     <TextView
+        android:id="@+id/tvSimulationBadge"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="MOD SIMULARE"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:textColor="#FFFFFF"
+        android:paddingStart="14dp"
+        android:paddingEnd="14dp"
+        android:paddingTop="6dp"
+        android:paddingBottom="6dp"
+        android:layout_marginTop="16dp"
+        android:visibility="gone"/>
+
+    <TextView
+        android:id="@+id/tvAlertTitle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Posibilă cădere detectată!"
-        android:textSize="32sp"
-        android:textStyle="bold"
-        android:textColor="#C62828"
-        android:gravity="center"/>
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Dacă ești în siguranță, apasă butonul de mai jos pentru a anula alerta."
-        android:textSize="20sp"
-        android:textColor="#334E68"
-        android:gravity="center"
-        android:layout_marginTop="16dp"
-        android:layout_marginBottom="48dp"/>
-
-    <Button
-        android:id="@+id/btnImFine"
-        android:layout_width="320dp"
-        android:layout_height="110dp"
-        android:text="Sunt bine"
         android:textSize="30sp"
         android:textStyle="bold"
+        android:textColor="#B71C1C"
+        android:gravity="center"
+        android:layout_marginTop="24dp"/>
+
+    <TextView
+        android:id="@+id/tvAlertSubtitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Alerta de urgență se trimite în:"
+        android:textSize="19sp"
+        android:textColor="#4A1C1C"
+        android:gravity="center"
+        android:layout_marginTop="12dp"/>
+
+    <!-- Indicator vizual central cu numaratoarea inversa -->
+    <LinearLayout
+        android:id="@+id/llCountdownCircle"
+        android:layout_width="170dp"
+        android:layout_height="170dp"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:layout_marginTop="28dp"
+        android:layout_marginBottom="24dp">
+
+        <TextView
+            android:id="@+id/tvCountdown"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="15"
+            android:textSize="64sp"
+            android:textStyle="bold"
+            android:textColor="#B71C1C"/>
+
+        <TextView
+            android:id="@+id/tvSecondsLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="secunde"
+            android:textSize="16sp"
+            android:textColor="#6D1B1B"/>
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tvAlertMessage"
+        android:layout_width="320dp"
+        android:layout_height="wrap_content"
+        android:text="Dacă a fost o alarmă falsă, apasă butonul verde de mai jos pentru a anula alerta."
+        android:textSize="17sp"
+        android:textColor="#334E68"
+        android:gravity="center"
+        android:layout_marginBottom="24dp"/>
+
+    <Space
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"/>
+
+    <Button
+        android:id="@+id/btnImOk"
+        android:layout_width="320dp"
+        android:layout_height="82dp"
+        android:text="Sunt bine"
+        android:textSize="26sp"
+        android:textStyle="bold"
         android:textAllCaps="false"
-        android:backgroundTint="#2E7D32"/>
+        android:textColor="#FFFFFF"
+        android:backgroundTint="#2E7D32"
+        android:layout_marginBottom="28dp"/>
 
 </LinearLayout>
