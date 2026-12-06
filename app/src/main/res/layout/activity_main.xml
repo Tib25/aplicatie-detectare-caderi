@@ -72,17 +72,36 @@
         android:layout_height="0dp"
         android:layout_weight="1"/>
 
-    <Button
-        android:id="@+id/btnSimulateFall"
+    <LinearLayout
         android:layout_width="320dp"
-        android:layout_height="72dp"
-        android:layout_gravity="center"
-        android:text="Simulează cădere"
-        android:textSize="22sp"
-        android:textStyle="bold"
-        android:textAllCaps="false"
-        android:backgroundTint="#D94343"
-        android:layout_marginBottom="18dp"/>
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginBottom="18dp">
+
+        <Button
+            android:id="@+id/btnSimulateFall"
+            android:layout_width="0dp"
+            android:layout_height="68dp"
+            android:layout_weight="1"
+            android:text="Simulează"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textAllCaps="false"
+            android:backgroundTint="#D94343"
+            android:layout_marginEnd="8dp"/>
+
+        <Button
+            android:id="@+id/btnSensors"
+            android:layout_width="0dp"
+            android:layout_height="68dp"
+            android:layout_weight="1"
+            android:text="Senzori"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textAllCaps="false"
+            android:backgroundTint="#183B5B"
+            android:layout_marginStart="8dp"/>
+    </LinearLayout>
 
     <Button
         android:id="@+id/btnContact"
