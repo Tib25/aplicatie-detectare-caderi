@@ -10,6 +10,8 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.app.AppCompatDelegate
+import androidx.core.os.LocaleListCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import org.json.JSONArray
@@ -29,6 +31,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var tvStatusMessage: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        applySavedLanguage()
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)
@@ -45,20 +48,22 @@ class MainActivity : AppCompatActivity() {
 
         val btnSensors = findViewById<Button>(R.id.btnSensors)
         btnSensors.setOnClickListener {
-            val intent = Intent(this, SensorsActivity::class.java)
-            startActivity(intent)
+            startActivity(Intent(this, SensorsActivity::class.java))
         }
 
         val btnLocation = findViewById<Button>(R.id.btnLocation)
         btnLocation.setOnClickListener {
-            val intent = Intent(this, LocationActivity::class.java)
-            startActivity(intent)
+            startActivity(Intent(this, LocationActivity::class.java))
         }
 
         val btnContact = findViewById<Button>(R.id.btnContact)
         btnContact.setOnClickListener {
-            val intent = Intent(this, ContactsActivity::class.java)
-            startActivity(intent)
+            startActivity(Intent(this, ContactsActivity::class.java))
+        }
+
+        val btnSettings = findViewById<Button>(R.id.btnSettings)
+        btnSettings.setOnClickListener {
+            startActivity(Intent(this, SettingsActivity::class.java))
         }
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
@@ -73,6 +78,17 @@ class MainActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         refreshStatus()
+    }
+
+    private fun applySavedLanguage() {
+        val settingsPrefs = getSharedPreferences("SafeStepSettings", MODE_PRIVATE)
+        val savedLang = settingsPrefs.getString("app_language", null)
+        if (savedLang != null) {
+            val currentLocales = AppCompatDelegate.getApplicationLocales()
+            if (currentLocales.toLanguageTags() != savedLang) {
+                AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(savedLang))
+            }
+        }
     }
 
     private fun simulateFall() {
@@ -94,7 +110,7 @@ class MainActivity : AppCompatActivity() {
             statusPrefs.edit().putBoolean("just_confirmed", false).apply()
             updateStatus(
                 AppStatus.SAFE,
-                "Alertă anulată. Ai confirmat că ești în siguranță la ora $lastConfirmedTime."
+                getString(R.string.status_alert_canceled_fmt, lastConfirmedTime)
             )
             return
         }
@@ -103,7 +119,7 @@ class MainActivity : AppCompatActivity() {
             statusPrefs.edit().putBoolean("alert_sent", false).apply()
             updateStatus(
                 AppStatus.ALERT_SENT,
-                "Persoana responsabilă a fost notificată la ora $lastAlertTime."
+                getString(R.string.status_alert_sent_time_fmt, lastAlertTime)
             )
             return
         }
@@ -120,18 +136,18 @@ class MainActivity : AppCompatActivity() {
 
         if (hasContacts) {
             val responsibleInfo = if (responsibleName.isNotEmpty()) {
-                " Responsabil: $responsibleName."
+                getString(R.string.status_responsible_fmt, responsibleName)
             } else {
                 ""
             }
             val confirmInfo = if (lastConfirmedTime.isNotEmpty()) {
-                " Ultima confirmare: $lastConfirmedTime."
+                getString(R.string.status_last_confirm_fmt, lastConfirmedTime)
             } else {
                 ""
             }
             updateStatus(
                 AppStatus.SAFE,
-                "Monitorizarea este activă.$responsibleInfo$confirmInfo"
+                getString(R.string.status_safe_active) + responsibleInfo + confirmInfo
             )
         } else {
             updateStatus(AppStatus.NO_CONTACT)
@@ -146,26 +162,26 @@ class MainActivity : AppCompatActivity() {
 
         when (status) {
             AppStatus.SAFE -> {
-                title = "Stare: În siguranță"
-                message = customMessage ?: "Monitorizarea este activă. Nu au fost detectate căderi."
+                title = getString(R.string.status_safe_title)
+                message = customMessage ?: getString(R.string.status_safe_default)
                 accentColor = Color.parseColor("#2E7D32")
                 backgroundColor = Color.parseColor("#E6F4EA")
             }
             AppStatus.NO_CONTACT -> {
-                title = "Atenție: Lipsă contact"
-                message = customMessage ?: "Adaugă o persoană de contact pentru a putea trimite alerte."
+                title = getString(R.string.status_no_contact_title)
+                message = customMessage ?: getString(R.string.status_no_contact_msg)
                 accentColor = Color.parseColor("#C77700")
                 backgroundColor = Color.parseColor("#FFF4E5")
             }
             AppStatus.POSSIBLE_FALL -> {
-                title = "Posibilă cădere detectată!"
-                message = customMessage ?: "Confirmă că ești în siguranță înainte să se trimită alerta."
+                title = getString(R.string.status_possible_fall_title)
+                message = customMessage ?: getString(R.string.status_possible_fall_msg)
                 accentColor = Color.parseColor("#C62828")
                 backgroundColor = Color.parseColor("#FDECEA")
             }
             AppStatus.ALERT_SENT -> {
-                title = "Alertă trimisă"
-                message = customMessage ?: "Persoana responsabilă a fost notificată de urgență."
+                title = getString(R.string.status_alert_sent_title)
+                message = customMessage ?: getString(R.string.status_alert_sent_default)
                 accentColor = Color.parseColor("#8E0000")
                 backgroundColor = Color.parseColor("#F9D6D5")
             }

@@ -1,0 +1,135 @@
+<resources>
+    <string name="app_name">SafeStep</string>
+
+    <!-- Main screen -->
+    <string name="main_greeting">Hello!</string>
+    <string name="status_safe_title">Status: Safe</string>
+    <string name="status_safe_default">Monitoring is ready.</string>
+    <string name="status_safe_active">Monitoring is active.</string>
+    <string name="status_responsible_fmt"> Responsible contact: %1$s.</string>
+    <string name="status_last_confirm_fmt"> Last confirmation: %1$s.</string>
+    <string name="status_alert_canceled_fmt">Alert canceled. You confirmed you are safe at %1$s.</string>
+    <string name="status_no_contact_title">Warning: No contact</string>
+    <string name="status_no_contact_msg">Add an emergency contact to enable alert notifications.</string>
+    <string name="status_possible_fall_title">Possible fall detected!</string>
+    <string name="status_possible_fall_msg">Confirm you are safe before the alert is sent.</string>
+    <string name="status_alert_sent_title">Alert sent</string>
+    <string name="status_alert_sent_default">The responsible contact has been notified of the emergency.</string>
+    <string name="status_alert_sent_time_fmt">The responsible contact was notified at %1$s.</string>
+
+    <string name="btn_simulate">Simulate</string>
+    <string name="btn_sensors">Sensors</string>
+    <string name="btn_location">GPS Location</string>
+    <string name="btn_contacts">Emergency contacts</string>
+    <string name="btn_settings">Settings</string>
+    <string name="btn_back">Back</string>
+
+    <!-- Settings & language selection -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_language_card_title">App language</string>
+    <string name="settings_language_subtitle">Choose the language used across SafeStep screens and messages.</string>
+    <string name="settings_current_language_ro">Active language: Romanian</string>
+    <string name="settings_current_language_en">Active language: English</string>
+    <string name="btn_lang_ro">Romanian (Română)</string>
+    <string name="btn_lang_en">English</string>
+    <string name="toast_lang_changed_ro">Language switched to Romanian.</string>
+    <string name="toast_lang_changed_en">Language switched to English.</string>
+    <string name="settings_info_title">App information</string>
+    <string name="settings_info_desc">SafeStep v1.0 — On-device fall detection system using accelerometer, gyroscope, and GPS location.</string>
+
+    <!-- Alert screen -->
+    <string name="alert_simulation_badge">SIMULATION MODE</string>
+    <string name="alert_title">Possible fall detected!</string>
+    <string name="alert_subtitle">Emergency alert will be sent in:</string>
+    <string name="alert_seconds">seconds</string>
+    <string name="alert_message">If this was a false alarm, press the green button below to cancel the alert.</string>
+    <string name="btn_im_ok">I\'m OK</string>
+    <string name="toast_alert_canceled">Alert canceled. You are safe!</string>
+    <string name="alert_sent_title">Alert sent!</string>
+    <string name="alert_sent_subtitle">Confirmation time has expired.</string>
+    <string name="alert_sent_emergency_label">emergency</string>
+    <string name="alert_sent_with_contact_fmt">The responsible contact (%1$s - %2$s) was notified at %3$s.</string>
+    <string name="alert_sent_no_contact_fmt">The alert was triggered at %1$s. Add a responsible contact from the main screen.</string>
+    <string name="btn_back_home">Back to home screen</string>
+
+    <!-- Sensors & detection screen -->
+    <string name="sensors_title">Sensors &amp; Detection</string>
+    <string name="sensors_perm_title_checking">Sensor permission</string>
+    <string name="sensors_perm_status_checking">Checking permission status...</string>
+    <string name="sensors_perm_granted_title">Permission granted</string>
+    <string name="sensors_perm_granted_msg">The app has motion recognition access and can monitor sensors.</string>
+    <string name="sensors_perm_needed_title">Permission required</string>
+    <string name="sensors_perm_needed_msg">Press the button below to allow access to motion sensors.</string>
+    <string name="btn_grant_permission">Grant permission</string>
+    <string name="btn_permission_active">Permission active</string>
+    <string name="btn_app_settings">App settings</string>
+    <string name="toast_sensor_perm_granted">Sensor permission granted!</string>
+    <string name="toast_sensor_perm_denied">Permission denied. You can enable it anytime in App settings.</string>
+    <string name="toast_perm_already_granted">Permission is already granted.</string>
+    <string name="toast_perm_auto_android">Permission is granted automatically on this Android version.</string>
+
+    <string name="sensors_detection_title">Automatic detection</string>
+    <string name="sensors_monitoring_active">Monitoring active</string>
+    <string name="sensors_monitoring_paused">Monitoring paused</string>
+    <string name="btn_stop_detection">Stop detection</string>
+    <string name="btn_start_detection">Start detection</string>
+    <string name="sensors_threshold_fmt">Acceleration threshold: %1$.1f m/s² | Gyroscope: %2$.1f rad/s</string>
+    <string name="toast_threshold_set_fmt">Acceleration threshold set to %1$.1f m/s²</string>
+    <string name="sensors_sudden_normal">Sudden movement (acc.): Normal</string>
+    <string name="sensors_sudden_detected">Sudden movement (acc.): DETECTED!</string>
+    <string name="sensors_orient_normal">Orientation change (gyro.): Normal</string>
+    <string name="sensors_orient_detected">Orientation change (gyro.): DETECTED!</string>
+    <string name="toast_fall_detected_sensors">Possible fall detected by sensors!</string>
+
+    <string name="sensors_acc_card_title">Accelerometer (live)</string>
+    <string name="sensors_acc_x_fmt">X-axis: %1$.2f m/s²</string>
+    <string name="sensors_acc_y_fmt">Y-axis: %1$.2f m/s²</string>
+    <string name="sensors_acc_z_fmt">Z-axis: %1$.2f m/s²</string>
+    <string name="sensors_acc_mag_fmt">Total magnitude: %1$.2f m/s²</string>
+    <string name="sensors_acc_unavail">Accelerometer unavailable</string>
+    <string name="sensors_acc_mag_unavail">Total magnitude: -</string>
+
+    <string name="sensors_gyro_card_title">Gyroscope (live)</string>
+    <string name="sensors_gyro_x_fmt">X-axis: %1$.2f rad/s</string>
+    <string name="sensors_gyro_y_fmt">Y-axis: %1$.2f rad/s</string>
+    <string name="sensors_gyro_z_fmt">Z-axis: %1$.2f rad/s</string>
+    <string name="sensors_gyro_mag_fmt">Total rotation speed: %1$.2f rad/s</string>
+    <string name="sensors_gyro_unavail">Gyroscope unavailable</string>
+    <string name="sensors_gyro_mag_unavail">Total rotation speed: -</string>
+
+    <string name="sensors_hw_card_title">Device sensors</string>
+    <string name="sensors_hw_acc_avail">Accelerometer: Available</string>
+    <string name="sensors_hw_acc_unavail">Accelerometer: Unavailable on this device</string>
+    <string name="sensors_hw_gyro_avail">Gyroscope: Available</string>
+    <string name="sensors_hw_gyro_unavail">Gyroscope: Unavailable on this device</string>
+
+    <!-- GPS Location screen -->
+    <string name="location_title">GPS Location</string>
+    <string name="location_perm_title_checking">Location permission</string>
+    <string name="location_perm_status_checking">Checking location permissions...</string>
+    <string name="location_perm_granted_title">Permission granted</string>
+    <string name="location_perm_granted_msg">The app can access GPS coordinates for emergency alerts.</string>
+    <string name="location_perm_needed_title">Permission required</string>
+    <string name="location_perm_needed_msg">Press the button below to allow access to GPS location.</string>
+    <string name="toast_loc_perm_granted">Location permission granted!</string>
+    <string name="toast_loc_perm_denied">Permission denied. Enable location in settings.</string>
+    <string name="toast_loc_perm_already">Location permission is already granted.</string>
+    <string name="toast_loc_updating">Updating GPS coordinates...</string>
+    <string name="toast_loc_init_error">Could not initialize GPS.</string>
+    <string name="location_hw_title">GPS service status</string>
+    <string name="location_gps_enabled">Device GPS: Enabled (ready for positioning)</string>
+    <string name="location_gps_disabled">Device GPS: Disabled (enable it in settings)</string>
+    <string name="location_coords_title">Current coordinates</string>
+    <string name="location_lat_default">Latitude: unavailable</string>
+    <string name="location_lon_default">Longitude: unavailable</string>
+    <string name="location_lat_fmt">Latitude: %1$s°</string>
+    <string name="location_lon_fmt">Longitude: %1$s°</string>
+    <string name="location_acc_default">Accuracy: -</string>
+    <string name="location_acc_fmt">Accuracy: ±%1$.1f m</string>
+    <string name="location_time_default">Last update: -</string>
+    <string name="location_time_fmt">Last update: %1$s</string>
+    <string name="location_maps_default">Map link: waiting for coordinates...</string>
+    <string name="location_maps_fmt">Map link: %1$s</string>
+    <string name="btn_refresh_location">Refresh location</string>
+    <string name="btn_open_location_settings">Location / app settings</string>
+</resources>

@@ -52,15 +52,11 @@ class LocationActivity : AppCompatActivity(), LocationListener {
         val coarseGranted = permissions[Manifest.permission.ACCESS_COARSE_LOCATION] == true
 
         if (fineGranted || coarseGranted) {
-            Toast.makeText(this, "Permisiune acordată pentru locație!", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.toast_loc_perm_granted), Toast.LENGTH_SHORT).show()
             updateLocationUI()
             startLocationUpdates()
         } else {
-            Toast.makeText(
-                this,
-                "Permisiune refuzată. Activează locația din setări.",
-                Toast.LENGTH_LONG
-            ).show()
+            Toast.makeText(this, getString(R.string.toast_loc_perm_denied), Toast.LENGTH_LONG).show()
             updateLocationUI()
         }
     }
@@ -106,7 +102,7 @@ class LocationActivity : AppCompatActivity(), LocationListener {
         btnRefreshLocation.setOnClickListener {
             if (hasLocationPermission()) {
                 startLocationUpdates()
-                Toast.makeText(this, "Se actualizează coordonatele GPS...", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, getString(R.string.toast_loc_updating), Toast.LENGTH_SHORT).show()
             } else {
                 requestLocationPermission()
             }
@@ -145,7 +141,7 @@ class LocationActivity : AppCompatActivity(), LocationListener {
         try {
             locationManager.removeUpdates(this)
         } catch (e: Exception) {
-            // Ignoram daca nu erau inregistrate actualizari active
+            // Ignoram
         }
     }
 
@@ -173,7 +169,7 @@ class LocationActivity : AppCompatActivity(), LocationListener {
 
     private fun requestLocationPermission() {
         if (hasLocationPermission()) {
-            Toast.makeText(this, "Permisiunea de locație este deja acordată.", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.toast_loc_perm_already), Toast.LENGTH_SHORT).show()
             startLocationUpdates()
         } else {
             requestLocationPermissionsLauncher.launch(
@@ -220,7 +216,7 @@ class LocationActivity : AppCompatActivity(), LocationListener {
                 )
             }
         } catch (e: Exception) {
-            Toast.makeText(this, "Nu s-a putut inițializa GPS-ul.", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.toast_loc_init_error), Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -246,11 +242,11 @@ class LocationActivity : AppCompatActivity(), LocationListener {
         val lonStr = String.format(Locale.US, "%.6f", lon)
         val mapsLink = "https://maps.google.com/?q=$latStr,$lonStr"
 
-        tvLatitude.text = "Latitudine: $latStr°"
-        tvLongitude.text = "Longitudine: $lonStr°"
-        tvAccuracy.text = String.format(Locale.US, "Acuratețe: ±%.1f m", accuracy)
-        tvLastLocationTime.text = "Ultima actualizare: $timeFormatted"
-        tvMapsPreview.text = "Link hartă: $mapsLink"
+        tvLatitude.text = getString(R.string.location_lat_fmt, latStr)
+        tvLongitude.text = getString(R.string.location_lon_fmt, lonStr)
+        tvAccuracy.text = getString(R.string.location_acc_fmt, accuracy)
+        tvLastLocationTime.text = getString(R.string.location_time_fmt, timeFormatted)
+        tvMapsPreview.text = getString(R.string.location_maps_fmt, mapsLink)
 
         val locationPrefs = getSharedPreferences("SafeStepLocation", MODE_PRIVATE)
         locationPrefs.edit()
@@ -269,39 +265,39 @@ class LocationActivity : AppCompatActivity(), LocationListener {
         val savedLink = locationPrefs.getString("last_maps_link", null)
 
         if (savedLat != null && savedLon != null) {
-            tvLatitude.text = "Latitudine: $savedLat°"
-            tvLongitude.text = "Longitudine: $savedLon°"
-            tvLastLocationTime.text = "Ultima actualizare: ${savedTime ?: "-"}"
-            tvMapsPreview.text = "Link hartă: ${savedLink ?: "-"}"
+            tvLatitude.text = getString(R.string.location_lat_fmt, savedLat)
+            tvLongitude.text = getString(R.string.location_lon_fmt, savedLon)
+            tvLastLocationTime.text = getString(R.string.location_time_fmt, savedTime ?: "-")
+            tvMapsPreview.text = getString(R.string.location_maps_fmt, savedLink ?: "-")
         }
     }
 
     private fun updateLocationUI() {
         if (hasLocationPermission()) {
-            tvLocationPermissionTitle.text = "Permisiune acordată"
+            tvLocationPermissionTitle.text = getString(R.string.location_perm_granted_title)
             tvLocationPermissionTitle.setTextColor(Color.parseColor("#2E7D32"))
-            tvLocationPermissionStatus.text = "Aplicația poate accesa coordonatele GPS pentru alertele de urgență."
+            tvLocationPermissionStatus.text = getString(R.string.location_perm_granted_msg)
             styleCard(llLocationPermissionCard, Color.parseColor("#E6F4EA"), Color.parseColor("#2E7D32"))
             btnRequestLocationPermission.isEnabled = false
-            btnRequestLocationPermission.text = "Permisiune activă"
+            btnRequestLocationPermission.text = getString(R.string.btn_permission_active)
             btnRequestLocationPermission.setTextColor(Color.WHITE)
             btnRequestLocationPermission.alpha = 0.7f
         } else {
-            tvLocationPermissionTitle.text = "Permisiune necesară"
+            tvLocationPermissionTitle.text = getString(R.string.location_perm_needed_title)
             tvLocationPermissionTitle.setTextColor(Color.parseColor("#C77700"))
-            tvLocationPermissionStatus.text = "Apasă butonul de mai jos pentru a permite accesul la locația GPS."
+            tvLocationPermissionStatus.text = getString(R.string.location_perm_needed_msg)
             styleCard(llLocationPermissionCard, Color.parseColor("#FFF4E5"), Color.parseColor("#C77700"))
             btnRequestLocationPermission.isEnabled = true
-            btnRequestLocationPermission.text = "Acordă permisiunea"
+            btnRequestLocationPermission.text = getString(R.string.btn_grant_permission)
             btnRequestLocationPermission.setTextColor(Color.WHITE)
             btnRequestLocationPermission.alpha = 1.0f
         }
 
         if (isGpsEnabled()) {
-            tvGpsProviderStatus.text = "GPS dispozitiv: Activ (pregătit pentru localizare)"
+            tvGpsProviderStatus.text = getString(R.string.location_gps_enabled)
             tvGpsProviderStatus.setTextColor(Color.parseColor("#2E7D32"))
         } else {
-            tvGpsProviderStatus.text = "GPS dispozitiv: Dezactivat (activează-l din setări)"
+            tvGpsProviderStatus.text = getString(R.string.location_gps_disabled)
             tvGpsProviderStatus.setTextColor(Color.parseColor("#C62828"))
         }
     }

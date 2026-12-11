@@ -144,7 +144,7 @@ class FallAlertActivity : AppCompatActivity() {
         try {
             toneGenerator?.startTone(ToneGenerator.TONE_CDMA_ALERT_CALL_GUARD, 250)
         } catch (e: Exception) {
-            // Ignoram erorile audio daca dispozitivul nu are iesire audio disponibila
+            // Ignoram
         }
     }
 
@@ -167,7 +167,7 @@ class FallAlertActivity : AppCompatActivity() {
                 vibrator.vibrate(250)
             }
         } catch (e: Exception) {
-            // Ignoram daca emulatorul sau dispozitivul nu suporta vibratia
+            // Ignoram
         }
     }
 
@@ -183,7 +183,7 @@ class FallAlertActivity : AppCompatActivity() {
             .putBoolean("alert_sent", false)
             .apply()
 
-        Toast.makeText(this, "Alertă anulată. Ești în siguranță!", Toast.LENGTH_SHORT).show()
+        Toast.makeText(this, getString(R.string.toast_alert_canceled), Toast.LENGTH_SHORT).show()
         finish()
     }
 
@@ -209,21 +209,21 @@ class FallAlertActivity : AppCompatActivity() {
             borderColor = Color.parseColor("#5C0000")
         )
 
-        tvAlertTitle.text = "Alertă trimisă!"
+        tvAlertTitle.text = getString(R.string.alert_sent_title)
         tvAlertTitle.setTextColor(Color.parseColor("#8E0000"))
-        tvAlertSubtitle.text = "Timpul de confirmare a expirat."
+        tvAlertSubtitle.text = getString(R.string.alert_sent_subtitle)
         tvCountdown.text = "!"
         tvCountdown.setTextColor(Color.WHITE)
-        tvSecondsLabel.text = "urgență"
+        tvSecondsLabel.text = getString(R.string.alert_sent_emergency_label)
         tvSecondsLabel.setTextColor(Color.parseColor("#FFCDD2"))
 
         tvAlertMessage.text = if (responsibleName.isNotEmpty() && responsiblePhone.isNotEmpty()) {
-            "Persoana responsabilă ($responsibleName - $responsiblePhone) a fost notificată la ora $currentTime."
+            getString(R.string.alert_sent_with_contact_fmt, responsibleName, responsiblePhone, currentTime)
         } else {
-            "Alerta a fost declanșată la ora $currentTime. Adaugă un contact responsabil din ecranul principal."
+            getString(R.string.alert_sent_no_contact_fmt, currentTime)
         }
 
-        btnImOk.text = "Înapoi la ecranul principal"
+        btnImOk.text = getString(R.string.btn_back_home)
         btnImOk.textSize = 20f
         btnImOk.backgroundTintList = ColorStateList.valueOf(Color.parseColor("#347FA8"))
     }

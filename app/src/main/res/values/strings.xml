@@ -1,3 +1,135 @@
 <resources>
-    <string name="app_name">FallDetectionApp</string>
+    <string name="app_name">SafeStep</string>
+
+    <!-- Ecran principal -->
+    <string name="main_greeting">Bună ziua!</string>
+    <string name="status_safe_title">Stare: În siguranță</string>
+    <string name="status_safe_default">Monitorizarea este pregătită.</string>
+    <string name="status_safe_active">Monitorizarea este activă.</string>
+    <string name="status_responsible_fmt"> Responsabil: %1$s.</string>
+    <string name="status_last_confirm_fmt"> Ultima confirmare: %1$s.</string>
+    <string name="status_alert_canceled_fmt">Alertă anulată. Ai confirmat că ești în siguranță la ora %1$s.</string>
+    <string name="status_no_contact_title">Atenție: Lipsă contact</string>
+    <string name="status_no_contact_msg">Adaugă o persoană de contact pentru a putea trimite alerte.</string>
+    <string name="status_possible_fall_title">Posibilă cădere detectată!</string>
+    <string name="status_possible_fall_msg">Confirmă că ești în siguranță înainte să se trimită alerta.</string>
+    <string name="status_alert_sent_title">Alertă trimisă</string>
+    <string name="status_alert_sent_default">Persoana responsabilă a fost notificată de urgență.</string>
+    <string name="status_alert_sent_time_fmt">Persoana responsabilă a fost notificată la ora %1$s.</string>
+
+    <string name="btn_simulate">Simulează</string>
+    <string name="btn_sensors">Senzori</string>
+    <string name="btn_location">Locație GPS</string>
+    <string name="btn_contacts">Persoane de contact</string>
+    <string name="btn_settings">Setări</string>
+    <string name="btn_back">Înapoi</string>
+
+    <!-- Setari si selectare limba -->
+    <string name="settings_title">Setări</string>
+    <string name="settings_language_card_title">Limba aplicației</string>
+    <string name="settings_language_subtitle">Alege limba în care sunt afișate ecranele și mesajele aplicației SafeStep.</string>
+    <string name="settings_current_language_ro">Limbă activă: Română</string>
+    <string name="settings_current_language_en">Limbă activă: Engleză</string>
+    <string name="btn_lang_ro">Română</string>
+    <string name="btn_lang_en">Engleză (English)</string>
+    <string name="toast_lang_changed_ro">Limba a fost schimbată în Română.</string>
+    <string name="toast_lang_changed_en">Limba a fost schimbată în Engleză.</string>
+    <string name="settings_info_title">Informații aplicație</string>
+    <string name="settings_info_desc">SafeStep v1.0 — Sistem local de detectare a căderilor folosind accelerometrul, giroscopul și localizarea GPS.</string>
+
+    <!-- Ecran alerta -->
+    <string name="alert_simulation_badge">MOD SIMULARE</string>
+    <string name="alert_title">Posibilă cădere detectată!</string>
+    <string name="alert_subtitle">Alerta de urgență se trimite în:</string>
+    <string name="alert_seconds">secunde</string>
+    <string name="alert_message">Dacă a fost o alarmă falsă, apasă butonul verde de mai jos pentru a anula alerta.</string>
+    <string name="btn_im_ok">Sunt bine</string>
+    <string name="toast_alert_canceled">Alertă anulată. Ești în siguranță!</string>
+    <string name="alert_sent_title">Alertă trimisă!</string>
+    <string name="alert_sent_subtitle">Timpul de confirmare a expirat.</string>
+    <string name="alert_sent_emergency_label">urgență</string>
+    <string name="alert_sent_with_contact_fmt">Persoana responsabilă (%1$s - %2$s) a fost notificată la ora %3$s.</string>
+    <string name="alert_sent_no_contact_fmt">Alerta a fost declanșată la ora %1$s. Adaugă un contact responsabil din ecranul principal.</string>
+    <string name="btn_back_home">Înapoi la ecranul principal</string>
+
+    <!-- Ecran senzori si detectie -->
+    <string name="sensors_title">Senzori și Detecție</string>
+    <string name="sensors_perm_title_checking">Permisiune senzori</string>
+    <string name="sensors_perm_status_checking">Se verifică starea permisiunilor...</string>
+    <string name="sensors_perm_granted_title">Permisiune acordată</string>
+    <string name="sensors_perm_granted_msg">Aplicația are acces la recunoașterea mișcării și poate monitoriza senzorii.</string>
+    <string name="sensors_perm_needed_title">Permisiune necesară</string>
+    <string name="sensors_perm_needed_msg">Apasă butonul de mai jos pentru a permite accesul la senzorii de mișcare.</string>
+    <string name="btn_grant_permission">Acordă permisiunea</string>
+    <string name="btn_permission_active">Permisiune activă</string>
+    <string name="btn_app_settings">Setări aplicație</string>
+    <string name="toast_sensor_perm_granted">Permisiune acordată pentru senzori!</string>
+    <string name="toast_sensor_perm_denied">Permisiune refuzată. O poți activa oricând din Setări aplicație.</string>
+    <string name="toast_perm_already_granted">Permisiunea este deja acordată.</string>
+    <string name="toast_perm_auto_android">Permisiunea este acordată automat pe această versiune de Android.</string>
+
+    <string name="sensors_detection_title">Detecție automată</string>
+    <string name="sensors_monitoring_active">Monitorizare activă</string>
+    <string name="sensors_monitoring_paused">Monitorizare oprită</string>
+    <string name="btn_stop_detection">Oprește detecția</string>
+    <string name="btn_start_detection">Pornește detecția</string>
+    <string name="sensors_threshold_fmt">Prag accelerație: %1$.1f m/s² | Giroscop: %2$.1f rad/s</string>
+    <string name="toast_threshold_set_fmt">Prag accelerație setat la %1$.1f m/s²</string>
+    <string name="sensors_sudden_normal">Mișcare bruscă (acc.): Normal</string>
+    <string name="sensors_sudden_detected">Mișcare bruscă (acc.): DETECTATĂ!</string>
+    <string name="sensors_orient_normal">Schimbare orientare (giro.): Normal</string>
+    <string name="sensors_orient_detected">Schimbare orientare (giro.): DETECTATĂ!</string>
+    <string name="toast_fall_detected_sensors">Posibilă cădere detectată de senzori!</string>
+
+    <string name="sensors_acc_card_title">Accelerometru (live)</string>
+    <string name="sensors_acc_x_fmt">Axa X: %1$.2f m/s²</string>
+    <string name="sensors_acc_y_fmt">Axa Y: %1$.2f m/s²</string>
+    <string name="sensors_acc_z_fmt">Axa Z: %1$.2f m/s²</string>
+    <string name="sensors_acc_mag_fmt">Magnitudine totală: %1$.2f m/s²</string>
+    <string name="sensors_acc_unavail">Accelerometru indisponibil</string>
+    <string name="sensors_acc_mag_unavail">Magnitudine totală: -</string>
+
+    <string name="sensors_gyro_card_title">Giroscop (live)</string>
+    <string name="sensors_gyro_x_fmt">Axa X: %1$.2f rad/s</string>
+    <string name="sensors_gyro_y_fmt">Axa Y: %1$.2f rad/s</string>
+    <string name="sensors_gyro_z_fmt">Axa Z: %1$.2f rad/s</string>
+    <string name="sensors_gyro_mag_fmt">Viteză rotație totală: %1$.2f rad/s</string>
+    <string name="sensors_gyro_unavail">Giroscop indisponibil</string>
+    <string name="sensors_gyro_mag_unavail">Viteză rotație totală: -</string>
+
+    <string name="sensors_hw_card_title">Senzori pe dispozitiv</string>
+    <string name="sensors_hw_acc_avail">Accelerometru: Disponibil</string>
+    <string name="sensors_hw_acc_unavail">Accelerometru: Indisponibil pe acest dispozitiv</string>
+    <string name="sensors_hw_gyro_avail">Giroscop: Disponibil</string>
+    <string name="sensors_hw_gyro_unavail">Giroscop: Indisponibil pe acest dispozitiv</string>
+
+    <!-- Ecran locatie GPS -->
+    <string name="location_title">Locație GPS</string>
+    <string name="location_perm_title_checking">Permisiune locație</string>
+    <string name="location_perm_status_checking">Se verifică permisiunile de locație...</string>
+    <string name="location_perm_granted_title">Permisiune acordată</string>
+    <string name="location_perm_granted_msg">Aplicația poate accesa coordonatele GPS pentru alertele de urgență.</string>
+    <string name="location_perm_needed_title">Permisiune necesară</string>
+    <string name="location_perm_needed_msg">Apasă butonul de mai jos pentru a permite accesul la locația GPS.</string>
+    <string name="toast_loc_perm_granted">Permisiune acordată pentru locație!</string>
+    <string name="toast_loc_perm_denied">Permisiune refuzată. Activează locația din setări.</string>
+    <string name="toast_loc_perm_already">Permisiunea de locație este deja acordată.</string>
+    <string name="toast_loc_updating">Se actualizează coordonatele GPS...</string>
+    <string name="toast_loc_init_error">Nu s-a putut inițializa GPS-ul.</string>
+    <string name="location_hw_title">Stare serviciu GPS</string>
+    <string name="location_gps_enabled">GPS dispozitiv: Activ (pregătit pentru localizare)</string>
+    <string name="location_gps_disabled">GPS dispozitiv: Dezactivat (activează-l din setări)</string>
+    <string name="location_coords_title">Coordonate curente</string>
+    <string name="location_lat_default">Latitudine: indisponibilă</string>
+    <string name="location_lon_default">Longitudine: indisponibilă</string>
+    <string name="location_lat_fmt">Latitudine: %1$s°</string>
+    <string name="location_lon_fmt">Longitudine: %1$s°</string>
+    <string name="location_acc_default">Acuratețe: -</string>
+    <string name="location_acc_fmt">Acuratețe: ±%1$.1f m</string>
+    <string name="location_time_default">Ultima actualizare: -</string>
+    <string name="location_time_fmt">Ultima actualizare: %1$s</string>
+    <string name="location_maps_default">Link hartă: așteptare coordonate...</string>
+    <string name="location_maps_fmt">Link hartă: %1$s</string>
+    <string name="btn_refresh_location">Actualizează locația</string>
+    <string name="btn_open_location_settings">Setări locație / aplicație</string>
 </resources>

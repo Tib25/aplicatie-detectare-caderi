@@ -24,7 +24,6 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import java.util.Locale
 
 class SensorsActivity : AppCompatActivity(), SensorEventListener {
 
@@ -69,13 +68,9 @@ class SensorsActivity : AppCompatActivity(), SensorEventListener {
         ActivityResultContracts.RequestPermission()
     ) { isGranted ->
         if (isGranted) {
-            Toast.makeText(this, "Permisiune acordată pentru senzori!", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.toast_sensor_perm_granted), Toast.LENGTH_SHORT).show()
         } else {
-            Toast.makeText(
-                this,
-                "Permisiune refuzată. O poți activa oricând din Setări aplicație.",
-                Toast.LENGTH_LONG
-            ).show()
+            Toast.makeText(this, getString(R.string.toast_sensor_perm_denied), Toast.LENGTH_LONG).show()
         }
         updatePermissionUI()
     }
@@ -123,7 +118,6 @@ class SensorsActivity : AppCompatActivity(), SensorEventListener {
         val btnOpenAppSettings = findViewById<Button>(R.id.btnOpenAppSettings)
         val btnBack = findViewById<Button>(R.id.btnBackFromSensors)
 
-        // Incarca pragul salvat anterior (sau implicit 18.0 m/s^2)
         val settingsPrefs = getSharedPreferences("SafeStepSettings", MODE_PRIVATE)
         val savedThreshold = settingsPrefs.getFloat("accel_threshold", FallDetector.DEFAULT_ACCEL_THRESHOLD)
         fallDetector = FallDetector(accelThreshold = savedThreshold)
@@ -167,6 +161,15 @@ class SensorsActivity : AppCompatActivity(), SensorEventListener {
         updatePermissionUI()
         updateThresholdUI(savedThreshold)
         updateDetectionControlsUI()
+
+        tvAccX.text = getString(R.string.sensors_acc_x_fmt, 0f)
+        tvAccY.text = getString(R.string.sensors_acc_y_fmt, 0f)
+        tvAccZ.text = getString(R.string.sensors_acc_z_fmt, 0f)
+        tvAccMagnitude.text = getString(R.string.sensors_acc_mag_fmt, 0f)
+        tvGyroX.text = getString(R.string.sensors_gyro_x_fmt, 0f)
+        tvGyroY.text = getString(R.string.sensors_gyro_y_fmt, 0f)
+        tvGyroZ.text = getString(R.string.sensors_gyro_z_fmt, 0f)
+        tvGyroMagnitude.text = getString(R.string.sensors_gyro_mag_fmt, 0f)
     }
 
     override fun onResume() {
@@ -179,19 +182,19 @@ class SensorsActivity : AppCompatActivity(), SensorEventListener {
         accelerometer?.let { sensor ->
             sensorManager.registerListener(this, sensor, SensorManager.SENSOR_DELAY_UI)
         } ?: run {
-            tvAccX.text = "Accelerometru indisponibil"
+            tvAccX.text = getString(R.string.sensors_acc_unavail)
             tvAccY.text = "-"
             tvAccZ.text = "-"
-            tvAccMagnitude.text = "Magnitudine totală: -"
+            tvAccMagnitude.text = getString(R.string.sensors_acc_mag_unavail)
         }
 
         gyroscope?.let { sensor ->
             sensorManager.registerListener(this, sensor, SensorManager.SENSOR_DELAY_UI)
         } ?: run {
-            tvGyroX.text = "Giroscop indisponibil"
+            tvGyroX.text = getString(R.string.sensors_gyro_unavail)
             tvGyroY.text = "-"
             tvGyroZ.text = "-"
-            tvGyroMagnitude.text = "Viteză rotație totală: -"
+            tvGyroMagnitude.text = getString(R.string.sensors_gyro_mag_unavail)
         }
     }
 
@@ -209,10 +212,10 @@ class SensorsActivity : AppCompatActivity(), SensorEventListener {
 
                 val state = fallDetector.processAccelerometer(x, y, z)
 
-                tvAccX.text = String.format(Locale.US, "Axa X: %.2f m/s²", x)
-                tvAccY.text = String.format(Locale.US, "Axa Y: %.2f m/s²", y)
-                tvAccZ.text = String.format(Locale.US, "Axa Z: %.2f m/s²", z)
-                tvAccMagnitude.text = String.format(Locale.US, "Magnitudine totală: %.2f m/s²", state.accMagnitude)
+                tvAccX.text = getString(R.string.sensors_acc_x_fmt, x)
+                tvAccY.text = getString(R.string.sensors_acc_y_fmt, y)
+                tvAccZ.text = getString(R.string.sensors_acc_z_fmt, z)
+                tvAccMagnitude.text = getString(R.string.sensors_acc_mag_fmt, state.accMagnitude)
 
                 handleDetectionState(state)
             }
@@ -224,10 +227,10 @@ class SensorsActivity : AppCompatActivity(), SensorEventListener {
 
                 val state = fallDetector.processGyroscope(x, y, z)
 
-                tvGyroX.text = String.format(Locale.US, "Axa X: %.2f rad/s", x)
-                tvGyroY.text = String.format(Locale.US, "Axa Y: %.2f rad/s", y)
-                tvGyroZ.text = String.format(Locale.US, "Axa Z: %.2f rad/s", z)
-                tvGyroMagnitude.text = String.format(Locale.US, "Viteză rotație totală: %.2f rad/s", state.gyroMagnitude)
+                tvGyroX.text = getString(R.string.sensors_gyro_x_fmt, x)
+                tvGyroY.text = getString(R.string.sensors_gyro_y_fmt, y)
+                tvGyroZ.text = getString(R.string.sensors_gyro_z_fmt, z)
+                tvGyroMagnitude.text = getString(R.string.sensors_gyro_mag_fmt, state.gyroMagnitude)
 
                 handleDetectionState(state)
             }
@@ -235,7 +238,7 @@ class SensorsActivity : AppCompatActivity(), SensorEventListener {
     }
 
     override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) {
-        // Nu este necesara tratarea schimbarilor de precizie in aceasta etapa
+        // Ignoram
     }
 
     private fun handleDetectionState(state: DetectionState) {
@@ -250,7 +253,7 @@ class SensorsActivity : AppCompatActivity(), SensorEventListener {
             isAlertLaunched = true
             Toast.makeText(
                 this,
-                "Posibilă cădere detectată de senzori!",
+                getString(R.string.toast_fall_detected_sensors),
                 Toast.LENGTH_SHORT
             ).show()
 
@@ -263,18 +266,18 @@ class SensorsActivity : AppCompatActivity(), SensorEventListener {
 
     private fun updateDetectionIndicators(suddenMovement: Boolean, orientationChange: Boolean) {
         if (suddenMovement) {
-            tvSuddenMovementStatus.text = "Mișcare bruscă (acc.): DETECTATĂ!"
+            tvSuddenMovementStatus.text = getString(R.string.sensors_sudden_detected)
             tvSuddenMovementStatus.setTextColor(Color.parseColor("#C62828"))
         } else {
-            tvSuddenMovementStatus.text = "Mișcare bruscă (acc.): Normal"
+            tvSuddenMovementStatus.text = getString(R.string.sensors_sudden_normal)
             tvSuddenMovementStatus.setTextColor(Color.parseColor("#334E68"))
         }
 
         if (orientationChange) {
-            tvOrientationChangeStatus.text = "Schimbare orientare (giro.): DETECTATĂ!"
+            tvOrientationChangeStatus.text = getString(R.string.sensors_orient_detected)
             tvOrientationChangeStatus.setTextColor(Color.parseColor("#C62828"))
         } else {
-            tvOrientationChangeStatus.text = "Schimbare orientare (giro.): Normal"
+            tvOrientationChangeStatus.text = getString(R.string.sensors_orient_normal)
             tvOrientationChangeStatus.setTextColor(Color.parseColor("#334E68"))
         }
     }
@@ -286,15 +289,14 @@ class SensorsActivity : AppCompatActivity(), SensorEventListener {
         updateThresholdUI(newThreshold)
         Toast.makeText(
             this,
-            String.format(Locale.US, "Prag accelerație setat la %.1f m/s²", newThreshold),
+            getString(R.string.toast_threshold_set_fmt, newThreshold),
             Toast.LENGTH_SHORT
         ).show()
     }
 
     private fun updateThresholdUI(currentThreshold: Float) {
-        tvCurrentThreshold.text = String.format(
-            Locale.US,
-            "Prag accelerație: %.1f m/s² | Giroscop: %.1f rad/s",
+        tvCurrentThreshold.text = getString(
+            R.string.sensors_threshold_fmt,
             currentThreshold,
             fallDetector.getGyroscopeThreshold()
         )
@@ -322,33 +324,30 @@ class SensorsActivity : AppCompatActivity(), SensorEventListener {
 
     private fun updateDetectionControlsUI() {
         if (isDetectionEnabled) {
-            tvDetectionStatus.text = "Monitorizare activă"
+            tvDetectionStatus.text = getString(R.string.sensors_monitoring_active)
             tvDetectionStatus.setTextColor(Color.parseColor("#2E7D32"))
-            btnToggleDetection.text = "Oprește detecția"
+            btnToggleDetection.text = getString(R.string.btn_stop_detection)
             btnToggleDetection.backgroundTintList = ColorStateList.valueOf(Color.parseColor("#C77700"))
         } else {
-            tvDetectionStatus.text = "Monitorizare oprită"
+            tvDetectionStatus.text = getString(R.string.sensors_monitoring_paused)
             tvDetectionStatus.setTextColor(Color.parseColor("#C77700"))
-            btnToggleDetection.text = "Pornește detecția"
+            btnToggleDetection.text = getString(R.string.btn_start_detection)
             btnToggleDetection.backgroundTintList = ColorStateList.valueOf(Color.parseColor("#2E7D32"))
             updateDetectionIndicators(suddenMovement = false, orientationChange = false)
         }
     }
 
     private fun checkHardwareSensors() {
-        val hasAccelerometer = accelerometer != null
-        val hasGyroscope = gyroscope != null
-
-        tvAccelerometerAvailability.text = if (hasAccelerometer) {
-            "Accelerometru: Disponibil"
+        tvAccelerometerAvailability.text = if (accelerometer != null) {
+            getString(R.string.sensors_hw_acc_avail)
         } else {
-            "Accelerometru: Indisponibil pe acest dispozitiv"
+            getString(R.string.sensors_hw_acc_unavail)
         }
 
-        tvGyroscopeAvailability.text = if (hasGyroscope) {
-            "Giroscop: Disponibil"
+        tvGyroscopeAvailability.text = if (gyroscope != null) {
+            getString(R.string.sensors_hw_gyro_avail)
         } else {
-            "Giroscop: Indisponibil pe acest dispozitiv"
+            getString(R.string.sensors_hw_gyro_unavail)
         }
     }
 
@@ -366,36 +365,32 @@ class SensorsActivity : AppCompatActivity(), SensorEventListener {
     private fun requestSensorPermission() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             if (hasSensorPermission()) {
-                Toast.makeText(this, "Permisiunea este deja acordată.", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, getString(R.string.toast_perm_already_granted), Toast.LENGTH_SHORT).show()
             } else {
                 requestPermissionLauncher.launch(Manifest.permission.ACTIVITY_RECOGNITION)
             }
         } else {
-            Toast.makeText(
-                this,
-                "Permisiunea este acordată automat pe această versiune de Android.",
-                Toast.LENGTH_SHORT
-            ).show()
+            Toast.makeText(this, getString(R.string.toast_perm_auto_android), Toast.LENGTH_SHORT).show()
         }
     }
 
     private fun updatePermissionUI() {
         if (hasSensorPermission()) {
-            tvPermissionTitle.text = "Permisiune acordată"
+            tvPermissionTitle.text = getString(R.string.sensors_perm_granted_title)
             tvPermissionTitle.setTextColor(Color.parseColor("#2E7D32"))
-            tvPermissionStatus.text = "Aplicația are acces la recunoașterea mișcării și poate monitoriza senzorii."
+            tvPermissionStatus.text = getString(R.string.sensors_perm_granted_msg)
             styleCard(llPermissionCard, Color.parseColor("#E6F4EA"), Color.parseColor("#2E7D32"))
             btnRequestPermission.isEnabled = false
-            btnRequestPermission.text = "Permisiune activă"
+            btnRequestPermission.text = getString(R.string.btn_permission_active)
             btnRequestPermission.setTextColor(Color.WHITE)
             btnRequestPermission.alpha = 0.7f
         } else {
-            tvPermissionTitle.text = "Permisiune necesară"
+            tvPermissionTitle.text = getString(R.string.sensors_perm_needed_title)
             tvPermissionTitle.setTextColor(Color.parseColor("#C77700"))
-            tvPermissionStatus.text = "Apasă butonul de mai jos pentru a permite accesul la senzorii de mișcare."
+            tvPermissionStatus.text = getString(R.string.sensors_perm_needed_msg)
             styleCard(llPermissionCard, Color.parseColor("#FFF4E5"), Color.parseColor("#C77700"))
             btnRequestPermission.isEnabled = true
-            btnRequestPermission.text = "Acordă permisiunea"
+            btnRequestPermission.text = getString(R.string.btn_grant_permission)
             btnRequestPermission.setTextColor(Color.WHITE)
             btnRequestPermission.alpha = 1.0f
         }
