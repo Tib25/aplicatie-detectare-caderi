@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/locationRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#EFF6FC"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Locație GPS"
+            android:textSize="30sp"
+            android:textStyle="bold"
+            android:textColor="#183B5B"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="20dp"/>
+
+        <!-- Card stare permisiune locatie -->
+        <LinearLayout
+            android:id="@+id/llLocationPermissionCard"
+            android:layout_width="320dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:layout_marginBottom="16dp">
+
+            <TextView
+                android:id="@+id/tvLocationPermissionTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Permisiune locație"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:textColor="#183B5B"/>
+
+            <TextView
+                android:id="@+id/tvLocationPermissionStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Se verifică permisiunile de locație..."
+                android:textSize="16sp"
+                android:textColor="#334E68"
+                android:layout_marginTop="6dp"/>
+        </LinearLayout>
+
+        <!-- Card stare modul GPS -->
+        <LinearLayout
+            android:id="@+id/llGpsHardwareCard"
+            android:layout_width="320dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:layout_marginBottom="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Stare serviciu GPS"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:textColor="#183B5B"/>
+
+            <TextView
+                android:id="@+id/tvGpsProviderStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="GPS: se verifică..."
+                android:textSize="16sp"
+                android:textColor="#334E68"
+                android:layout_marginTop="8dp"/>
+        </LinearLayout>
+
+        <!-- Card coordonate GPS live -->
+        <LinearLayout
+            android:id="@+id/llCoordinatesCard"
+            android:layout_width="320dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:layout_marginBottom="24dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Coordonate curente"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:textColor="#183B5B"/>
+
+            <TextView
+                android:id="@+id/tvLatitude"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Latitudine: indisponibilă"
+                android:textSize="17sp"
+                android:textColor="#334E68"
+                android:layout_marginTop="10dp"/>
+
+            <TextView
+                android:id="@+id/tvLongitude"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Longitudine: indisponibilă"
+                android:textSize="17sp"
+                android:textColor="#334E68"
+                android:layout_marginTop="4dp"/>
+
+            <TextView
+                android:id="@+id/tvAccuracy"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Acuratețe: -"
+                android:textSize="15sp"
+                android:textColor="#486581"
+                android:layout_marginTop="6dp"/>
+
+            <TextView
+                android:id="@+id/tvLastLocationTime"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Ultima actualizare: -"
+                android:textSize="15sp"
+                android:textColor="#486581"
+                android:layout_marginTop="4dp"/>
+
+            <TextView
+                android:id="@+id/tvMapsPreview"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Link hartă: așteptare coordonate..."
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="#183B5B"
+                android:layout_marginTop="10dp"/>
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnRequestLocationPermission"
+            android:layout_width="320dp"
+            android:layout_height="68dp"
+            android:text="Acordă permisiunea"
+            android:textSize="20sp"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#2E7D32"
+            android:layout_marginBottom="14dp"/>
+
+        <Button
+            android:id="@+id/btnRefreshLocation"
+            android:layout_width="320dp"
+            android:layout_height="64dp"
+            android:text="Actualizează locația"
+            android:textSize="19sp"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#183B5B"
+            android:layout_marginBottom="14dp"/>
+
+        <Button
+            android:id="@+id/btnOpenLocationSettings"
+            android:layout_width="320dp"
+            android:layout_height="64dp"
+            android:text="Setări locație / aplicație"
+            android:textSize="18sp"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#347FA8"
+            android:layout_marginBottom="14dp"/>
+
+        <Button
+            android:id="@+id/btnBackFromLocation"
+            android:layout_width="320dp"
+            android:layout_height="64dp"
+            android:text="Înapoi"
+            android:textSize="19sp"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#5A7D95"/>
+
+    </LinearLayout>
+</ScrollView>

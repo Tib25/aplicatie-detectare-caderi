@@ -16,7 +16,7 @@
         android:textSize="44sp"
         android:textStyle="bold"
         android:textColor="#183B5B"
-        android:layout_marginTop="28dp"/>
+        android:layout_marginTop="24dp"/>
 
     <TextView
         android:layout_width="wrap_content"
@@ -33,7 +33,7 @@
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:padding="16dp"
-        android:layout_marginTop="20dp">
+        android:layout_marginTop="18dp">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -76,12 +76,12 @@
         android:layout_width="320dp"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:layout_marginBottom="18dp">
+        android:layout_marginBottom="14dp">
 
         <Button
             android:id="@+id/btnSimulateFall"
             android:layout_width="0dp"
-            android:layout_height="68dp"
+            android:layout_height="64dp"
             android:layout_weight="1"
             android:text="Simulează"
             android:textSize="18sp"
@@ -93,7 +93,7 @@
         <Button
             android:id="@+id/btnSensors"
             android:layout_width="0dp"
-            android:layout_height="68dp"
+            android:layout_height="64dp"
             android:layout_weight="1"
             android:text="Senzori"
             android:textSize="18sp"
@@ -104,23 +104,34 @@
     </LinearLayout>
 
     <Button
+        android:id="@+id/btnLocation"
+        android:layout_width="320dp"
+        android:layout_height="64dp"
+        android:layout_gravity="center"
+        android:text="Locație GPS"
+        android:textSize="20sp"
+        android:textAllCaps="false"
+        android:backgroundTint="#2B6CB0"
+        android:layout_marginBottom="14dp"/>
+
+    <Button
         android:id="@+id/btnContact"
         android:layout_width="320dp"
-        android:layout_height="72dp"
+        android:layout_height="64dp"
         android:layout_gravity="center"
         android:text="Persoane de contact"
-        android:textSize="22sp"
+        android:textSize="20sp"
         android:textAllCaps="false"
         android:backgroundTint="#347FA8"
-        android:layout_marginBottom="16dp"/>
+        android:layout_marginBottom="14dp"/>
 
     <Button
         android:id="@+id/btnSettings"
         android:layout_width="320dp"
-        android:layout_height="72dp"
+        android:layout_height="64dp"
         android:layout_gravity="center"
         android:text="Setări"
-        android:textSize="22sp"
+        android:textSize="20sp"
         android:textAllCaps="false"
         android:backgroundTint="#347FA8"/>
 

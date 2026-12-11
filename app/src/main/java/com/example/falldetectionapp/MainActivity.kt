@@ -49,6 +49,12 @@ class MainActivity : AppCompatActivity() {
             startActivity(intent)
         }
 
+        val btnLocation = findViewById<Button>(R.id.btnLocation)
+        btnLocation.setOnClickListener {
+            val intent = Intent(this, LocationActivity::class.java)
+            startActivity(intent)
+        }
+
         val btnContact = findViewById<Button>(R.id.btnContact)
         btnContact.setOnClickListener {
             val intent = Intent(this, ContactsActivity::class.java)
@@ -69,7 +75,6 @@ class MainActivity : AppCompatActivity() {
         refreshStatus()
     }
 
-    // Functie dedicata pentru simularea unei caderi si declansarea ecranului de alerta
     private fun simulateFall() {
         updateStatus(AppStatus.POSSIBLE_FALL)
         val intent = Intent(this, FallAlertActivity::class.java).apply {
