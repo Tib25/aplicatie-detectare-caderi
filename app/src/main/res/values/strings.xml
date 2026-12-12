@@ -51,19 +51,8 @@
 
     <!-- Ecran senzori si detectie -->
     <string name="sensors_title">Senzori și Detecție</string>
-    <string name="sensors_perm_title_checking">Permisiune senzori</string>
-    <string name="sensors_perm_status_checking">Se verifică starea permisiunilor...</string>
-    <string name="sensors_perm_granted_title">Permisiune acordată</string>
-    <string name="sensors_perm_granted_msg">Aplicația are acces la recunoașterea mișcării și poate monitoriza senzorii.</string>
-    <string name="sensors_perm_needed_title">Permisiune necesară</string>
-    <string name="sensors_perm_needed_msg">Apasă butonul de mai jos pentru a permite accesul la senzorii de mișcare.</string>
     <string name="btn_grant_permission">Acordă permisiunea</string>
     <string name="btn_permission_active">Permisiune activă</string>
-    <string name="btn_app_settings">Setări aplicație</string>
-    <string name="toast_sensor_perm_granted">Permisiune acordată pentru senzori!</string>
-    <string name="toast_sensor_perm_denied">Permisiune refuzată. O poți activa oricând din Setări aplicație.</string>
-    <string name="toast_perm_already_granted">Permisiunea este deja acordată.</string>
-    <string name="toast_perm_auto_android">Permisiunea este acordată automat pe această versiune de Android.</string>
 
     <string name="sensors_detection_title">Detecție automată</string>
     <string name="sensors_monitoring_active">Monitorizare activă</string>

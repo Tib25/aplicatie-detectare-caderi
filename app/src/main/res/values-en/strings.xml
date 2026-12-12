@@ -51,19 +51,8 @@
 
     <!-- Sensors & detection screen -->
     <string name="sensors_title">Sensors &amp; Detection</string>
-    <string name="sensors_perm_title_checking">Sensor permission</string>
-    <string name="sensors_perm_status_checking">Checking permission status...</string>
-    <string name="sensors_perm_granted_title">Permission granted</string>
-    <string name="sensors_perm_granted_msg">The app has motion recognition access and can monitor sensors.</string>
-    <string name="sensors_perm_needed_title">Permission required</string>
-    <string name="sensors_perm_needed_msg">Press the button below to allow access to motion sensors.</string>
     <string name="btn_grant_permission">Grant permission</string>
     <string name="btn_permission_active">Permission active</string>
-    <string name="btn_app_settings">App settings</string>
-    <string name="toast_sensor_perm_granted">Sensor permission granted!</string>
-    <string name="toast_sensor_perm_denied">Permission denied. You can enable it anytime in App settings.</string>
-    <string name="toast_perm_already_granted">Permission is already granted.</string>
-    <string name="toast_perm_auto_android">Permission is granted automatically on this Android version.</string>
 
     <string name="sensors_detection_title">Automatic detection</string>
     <string name="sensors_monitoring_active">Monitoring active</string>

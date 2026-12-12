@@ -25,33 +25,6 @@
             android:layout_marginBottom="20dp"/>
 
         <LinearLayout
-            android:id="@+id/llPermissionCard"
-            android:layout_width="320dp"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="16dp"
-            android:layout_marginBottom="16dp">
-
-            <TextView
-                android:id="@+id/tvPermissionTitle"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/sensors_perm_title_checking"
-                android:textSize="20sp"
-                android:textStyle="bold"
-                android:textColor="#183B5B"/>
-
-            <TextView
-                android:id="@+id/tvPermissionStatus"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/sensors_perm_status_checking"
-                android:textSize="16sp"
-                android:textColor="#334E68"
-                android:layout_marginTop="6dp"/>
-        </LinearLayout>
-
-        <LinearLayout
             android:id="@+id/llDetectionCard"
             android:layout_width="320dp"
             android:layout_height="wrap_content"
@@ -298,26 +271,6 @@
                 android:textColor="#334E68"
                 android:layout_marginTop="4dp"/>
         </LinearLayout>
-
-        <Button
-            android:id="@+id/btnRequestPermission"
-            android:layout_width="320dp"
-            android:layout_height="68dp"
-            android:text="@string/btn_grant_permission"
-            android:textSize="20sp"
-            android:textAllCaps="false"
-            android:backgroundTint="#2E7D32"
-            android:layout_marginBottom="14dp"/>
-
-        <Button
-            android:id="@+id/btnOpenAppSettings"
-            android:layout_width="320dp"
-            android:layout_height="64dp"
-            android:text="@string/btn_app_settings"
-            android:textSize="19sp"
-            android:textAllCaps="false"
-            android:backgroundTint="#347FA8"
-            android:layout_marginBottom="14dp"/>
 
         <Button
             android:id="@+id/btnBackFromSensors"

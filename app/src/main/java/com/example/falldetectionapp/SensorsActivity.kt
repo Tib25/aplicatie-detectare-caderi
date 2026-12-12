@@ -1,8 +1,6 @@
 package com.example.falldetectionapp
 
-import android.Manifest
 import android.content.Intent
-import android.content.pm.PackageManager
 import android.content.res.ColorStateList
 import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
@@ -10,31 +8,23 @@ import android.hardware.Sensor
 import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
 import android.hardware.SensorManager
-import android.net.Uri
-import android.os.Build
 import android.os.Bundle
-import android.provider.Settings
 import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 
 class SensorsActivity : AppCompatActivity(), SensorEventListener {
 
-    private lateinit var llPermissionCard: LinearLayout
     private lateinit var llDetectionCard: LinearLayout
     private lateinit var llHardwareCard: LinearLayout
     private lateinit var llAccelerometerCard: LinearLayout
     private lateinit var llGyroscopeCard: LinearLayout
 
-    private lateinit var tvPermissionTitle: TextView
-    private lateinit var tvPermissionStatus: TextView
     private lateinit var tvDetectionStatus: TextView
     private lateinit var tvCurrentThreshold: TextView
     private lateinit var tvSuddenMovementStatus: TextView
@@ -54,7 +44,6 @@ class SensorsActivity : AppCompatActivity(), SensorEventListener {
     private lateinit var btnThresholdMedium: Button
     private lateinit var btnThresholdHigh: Button
     private lateinit var btnToggleDetection: Button
-    private lateinit var btnRequestPermission: Button
 
     private lateinit var sensorManager: SensorManager
     private var accelerometer: Sensor? = null
@@ -63,17 +52,6 @@ class SensorsActivity : AppCompatActivity(), SensorEventListener {
     private lateinit var fallDetector: FallDetector
     private var isDetectionEnabled: Boolean = true
     private var isAlertLaunched: Boolean = false
-
-    private val requestPermissionLauncher = registerForActivityResult(
-        ActivityResultContracts.RequestPermission()
-    ) { isGranted ->
-        if (isGranted) {
-            Toast.makeText(this, getString(R.string.toast_sensor_perm_granted), Toast.LENGTH_SHORT).show()
-        } else {
-            Toast.makeText(this, getString(R.string.toast_sensor_perm_denied), Toast.LENGTH_LONG).show()
-        }
-        updatePermissionUI()
-    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -86,14 +64,10 @@ class SensorsActivity : AppCompatActivity(), SensorEventListener {
             insets
         }
 
-        llPermissionCard = findViewById(R.id.llPermissionCard)
         llDetectionCard = findViewById(R.id.llDetectionCard)
         llHardwareCard = findViewById(R.id.llHardwareCard)
         llAccelerometerCard = findViewById(R.id.llAccelerometerCard)
         llGyroscopeCard = findViewById(R.id.llGyroscopeCard)
-
-        tvPermissionTitle = findViewById(R.id.tvPermissionTitle)
-        tvPermissionStatus = findViewById(R.id.tvPermissionStatus)
         tvDetectionStatus = findViewById(R.id.tvDetectionStatus)
         tvCurrentThreshold = findViewById(R.id.tvCurrentThreshold)
         tvSuddenMovementStatus = findViewById(R.id.tvSuddenMovementStatus)
@@ -113,9 +87,7 @@ class SensorsActivity : AppCompatActivity(), SensorEventListener {
         btnThresholdMedium = findViewById(R.id.btnThresholdMedium)
         btnThresholdHigh = findViewById(R.id.btnThresholdHigh)
         btnToggleDetection = findViewById(R.id.btnToggleDetection)
-        btnRequestPermission = findViewById(R.id.btnRequestPermission)
 
-        val btnOpenAppSettings = findViewById<Button>(R.id.btnOpenAppSettings)
         val btnBack = findViewById<Button>(R.id.btnBackFromSensors)
 
         val settingsPrefs = getSharedPreferences("SafeStepSettings", MODE_PRIVATE)
@@ -132,18 +104,6 @@ class SensorsActivity : AppCompatActivity(), SensorEventListener {
             updateDetectionControlsUI()
         }
 
-        btnRequestPermission.setOnClickListener {
-            requestSensorPermission()
-        }
-
-        btnOpenAppSettings.setOnClickListener {
-            val intent = Intent(
-                Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
-                Uri.fromParts("package", packageName, null)
-            )
-            startActivity(intent)
-        }
-
         btnBack.setOnClickListener {
             finish()
         }
@@ -158,7 +118,6 @@ class SensorsActivity : AppCompatActivity(), SensorEventListener {
         styleCard(llGyroscopeCard, Color.parseColor("#FFFFFF"), Color.parseColor("#347FA8"))
 
         checkHardwareSensors()
-        updatePermissionUI()
         updateThresholdUI(savedThreshold)
         updateDetectionControlsUI()
 
@@ -176,7 +135,6 @@ class SensorsActivity : AppCompatActivity(), SensorEventListener {
         super.onResume()
         isAlertLaunched = false
         fallDetector.reset()
-        updatePermissionUI()
         updateDetectionIndicators(suddenMovement = false, orientationChange = false)
 
         accelerometer?.let { sensor ->
@@ -348,51 +306,6 @@ class SensorsActivity : AppCompatActivity(), SensorEventListener {
             getString(R.string.sensors_hw_gyro_avail)
         } else {
             getString(R.string.sensors_hw_gyro_unavail)
-        }
-    }
-
-    private fun hasSensorPermission(): Boolean {
-        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            ContextCompat.checkSelfPermission(
-                this,
-                Manifest.permission.ACTIVITY_RECOGNITION
-            ) == PackageManager.PERMISSION_GRANTED
-        } else {
-            true
-        }
-    }
-
-    private fun requestSensorPermission() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            if (hasSensorPermission()) {
-                Toast.makeText(this, getString(R.string.toast_perm_already_granted), Toast.LENGTH_SHORT).show()
-            } else {
-                requestPermissionLauncher.launch(Manifest.permission.ACTIVITY_RECOGNITION)
-            }
-        } else {
-            Toast.makeText(this, getString(R.string.toast_perm_auto_android), Toast.LENGTH_SHORT).show()
-        }
-    }
-
-    private fun updatePermissionUI() {
-        if (hasSensorPermission()) {
-            tvPermissionTitle.text = getString(R.string.sensors_perm_granted_title)
-            tvPermissionTitle.setTextColor(Color.parseColor("#2E7D32"))
-            tvPermissionStatus.text = getString(R.string.sensors_perm_granted_msg)
-            styleCard(llPermissionCard, Color.parseColor("#E6F4EA"), Color.parseColor("#2E7D32"))
-            btnRequestPermission.isEnabled = false
-            btnRequestPermission.text = getString(R.string.btn_permission_active)
-            btnRequestPermission.setTextColor(Color.WHITE)
-            btnRequestPermission.alpha = 0.7f
-        } else {
-            tvPermissionTitle.text = getString(R.string.sensors_perm_needed_title)
-            tvPermissionTitle.setTextColor(Color.parseColor("#C77700"))
-            tvPermissionStatus.text = getString(R.string.sensors_perm_needed_msg)
-            styleCard(llPermissionCard, Color.parseColor("#FFF4E5"), Color.parseColor("#C77700"))
-            btnRequestPermission.isEnabled = true
-            btnRequestPermission.text = getString(R.string.btn_grant_permission)
-            btnRequestPermission.setTextColor(Color.WHITE)
-            btnRequestPermission.alpha = 1.0f
         }
     }
 
