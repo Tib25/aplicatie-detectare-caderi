@@ -71,8 +71,6 @@ class MainActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
-
-        refreshStatus()
     }
 
     override fun onResume() {
@@ -100,14 +98,36 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun refreshStatus() {
+        // Citim informatiile despre ultima confirmare si alerta.
         val statusPrefs = getSharedPreferences("SafeStepStatus", MODE_PRIVATE)
         val lastConfirmedTime = statusPrefs.getString("last_confirmed_time", "") ?: ""
         val justConfirmed = statusPrefs.getBoolean("just_confirmed", false)
         val alertSent = statusPrefs.getBoolean("alert_sent", false)
         val lastAlertTime = statusPrefs.getString("last_alert_time", "") ?: ""
 
-        if (justConfirmed) {
+        // Citim lista contactelor salvate in memoria locala.
+        val contactPrefs = getSharedPreferences("SafeStepContacts", MODE_PRIVATE)
+        val savedContacts = contactPrefs.getString("contacts", null)
+
+        val hasContacts = try { //verificam daca exista cel putin un contact salvat.
+            savedContacts != null && JSONArray(savedContacts).length() > 0
+        } catch (e: Exception) {
+            false
+        }
+
+        if (!hasContacts) { //lipsa contactelor are prioritate la afisarea starii.
+            statusPrefs.edit()
+                .putBoolean("just_confirmed", false)
+                .putBoolean("alert_sent", false)
+                .apply()
+
+            updateStatus(AppStatus.NO_CONTACT)
+            return
+        }
+
+        if (justConfirmed) { //verificam daca utilizatorul a anulat alerta.
             statusPrefs.edit().putBoolean("just_confirmed", false).apply()
+
             updateStatus(
                 AppStatus.SAFE,
                 getString(R.string.status_alert_canceled_fmt, lastConfirmedTime)
@@ -115,8 +135,9 @@ class MainActivity : AppCompatActivity() {
             return
         }
 
-        if (alertSent) {
+        if (alertSent) { //verificam daca a fost declansata o alerta.
             statusPrefs.edit().putBoolean("alert_sent", false).apply()
+
             updateStatus(
                 AppStatus.ALERT_SENT,
                 getString(R.string.status_alert_sent_time_fmt, lastAlertTime)
@@ -124,34 +145,16 @@ class MainActivity : AppCompatActivity() {
             return
         }
 
-        val contactPrefs = getSharedPreferences("SafeStepContacts", MODE_PRIVATE)
-        val savedContacts = contactPrefs.getString("contacts", null)
-        val responsibleName = contactPrefs.getString("responsible_name", "") ?: ""
-
-        val hasContacts = try {
-            savedContacts != null && JSONArray(savedContacts).length() > 0
-        } catch (e: Exception) {
-            false
-        }
-
-        if (hasContacts) {
-            val responsibleInfo = if (responsibleName.isNotEmpty()) {
-                getString(R.string.status_responsible_fmt, responsibleName)
-            } else {
-                ""
-            }
-            val confirmInfo = if (lastConfirmedTime.isNotEmpty()) {
-                getString(R.string.status_last_confirm_fmt, lastConfirmedTime)
-            } else {
-                ""
-            }
-            updateStatus(
-                AppStatus.SAFE,
-                getString(R.string.status_safe_active) + responsibleInfo + confirmInfo
-            )
+        val confirmInfo = if (lastConfirmedTime.isNotEmpty()) { //pregatim informatia despre ultima confirmare.
+            getString(R.string.status_last_confirm_fmt, lastConfirmedTime)
         } else {
-            updateStatus(AppStatus.NO_CONTACT)
+            ""
         }
+
+        updateStatus( //afisam starea normala a aplicatiei.
+            AppStatus.SAFE,
+            getString(R.string.status_safe_active) + confirmInfo
+        )
     }
 
     fun updateStatus(status: AppStatus, customMessage: String? = null) {

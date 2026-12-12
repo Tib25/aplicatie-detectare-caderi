@@ -3,19 +3,18 @@
 
     <!-- Ecran principal -->
     <string name="main_greeting">Bună ziua!</string>
-    <string name="status_safe_title">Stare: În siguranță</string>
-    <string name="status_safe_default">Monitorizarea este pregătită.</string>
-    <string name="status_safe_active">Monitorizarea este activă.</string>
-    <string name="status_responsible_fmt"> Responsabil: %1$s.</string>
+    <string name="status_safe_title">Stare: Pregătită</string>
+    <string name="status_safe_default">Aplicația este pregătită.</string>
+    <string name="status_safe_active">Ai contacte de urgență configurate.</string>
     <string name="status_last_confirm_fmt"> Ultima confirmare: %1$s.</string>
     <string name="status_alert_canceled_fmt">Alertă anulată. Ai confirmat că ești în siguranță la ora %1$s.</string>
     <string name="status_no_contact_title">Atenție: Lipsă contact</string>
     <string name="status_no_contact_msg">Adaugă o persoană de contact pentru a putea trimite alerte.</string>
     <string name="status_possible_fall_title">Posibilă cădere detectată!</string>
     <string name="status_possible_fall_msg">Confirmă că ești în siguranță înainte să se trimită alerta.</string>
-    <string name="status_alert_sent_title">Alertă trimisă</string>
-    <string name="status_alert_sent_default">Persoana responsabilă a fost notificată de urgență.</string>
-    <string name="status_alert_sent_time_fmt">Persoana responsabilă a fost notificată la ora %1$s.</string>
+    <string name="status_alert_sent_title">Alertă declanșată</string>
+    <string name="status_alert_sent_default">A fost declanșată o alertă de urgență.</string>
+    <string name="status_alert_sent_time_fmt">Alerta a fost declanșată la ora %1$s.</string>
 
     <string name="btn_simulate">Simulează</string>
     <string name="btn_sensors">Senzori</string>

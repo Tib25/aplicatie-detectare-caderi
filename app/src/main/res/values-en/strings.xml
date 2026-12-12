@@ -3,19 +3,18 @@
 
     <!-- Main screen -->
     <string name="main_greeting">Hello!</string>
-    <string name="status_safe_title">Status: Safe</string>
-    <string name="status_safe_default">Monitoring is ready.</string>
-    <string name="status_safe_active">Monitoring is active.</string>
-    <string name="status_responsible_fmt"> Responsible contact: %1$s.</string>
+    <string name="status_safe_title">Status: Ready</string>
+    <string name="status_safe_default">The app is ready.</string>
+    <string name="status_safe_active">Emergency contacts are configured.</string>
     <string name="status_last_confirm_fmt"> Last confirmation: %1$s.</string>
     <string name="status_alert_canceled_fmt">Alert canceled. You confirmed you are safe at %1$s.</string>
     <string name="status_no_contact_title">Warning: No contact</string>
     <string name="status_no_contact_msg">Add an emergency contact to enable alert notifications.</string>
     <string name="status_possible_fall_title">Possible fall detected!</string>
     <string name="status_possible_fall_msg">Confirm you are safe before the alert is sent.</string>
-    <string name="status_alert_sent_title">Alert sent</string>
-    <string name="status_alert_sent_default">The responsible contact has been notified of the emergency.</string>
-    <string name="status_alert_sent_time_fmt">The responsible contact was notified at %1$s.</string>
+    <string name="status_alert_sent_title">Alert triggered</string>
+    <string name="status_alert_sent_default">An emergency alert has been triggered.</string>
+    <string name="status_alert_sent_time_fmt">The alert was triggered at %1$s.</string>
 
     <string name="btn_simulate">Simulate</string>
     <string name="btn_sensors">Sensors</string>
