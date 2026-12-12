@@ -16,10 +16,9 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import org.json.JSONArray
 
-enum class AppStatus {
+enum class AppStatus { //definim starile afisate pe ecranul principal.
     SAFE,
     NO_CONTACT,
-    POSSIBLE_FALL,
     ALERT_SENT
 }
 
@@ -90,7 +89,6 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun simulateFall() {
-        updateStatus(AppStatus.POSSIBLE_FALL)
         val intent = Intent(this, FallAlertActivity::class.java).apply {
             putExtra(FallAlertActivity.EXTRA_IS_SIMULATION, true)
         }
@@ -175,12 +173,6 @@ class MainActivity : AppCompatActivity() {
                 message = customMessage ?: getString(R.string.status_no_contact_msg)
                 accentColor = Color.parseColor("#C77700")
                 backgroundColor = Color.parseColor("#FFF4E5")
-            }
-            AppStatus.POSSIBLE_FALL -> {
-                title = getString(R.string.status_possible_fall_title)
-                message = customMessage ?: getString(R.string.status_possible_fall_msg)
-                accentColor = Color.parseColor("#C62828")
-                backgroundColor = Color.parseColor("#FDECEA")
             }
             AppStatus.ALERT_SENT -> {
                 title = getString(R.string.status_alert_sent_title)

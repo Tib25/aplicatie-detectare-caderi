@@ -10,8 +10,6 @@
     <string name="status_alert_canceled_fmt">Alert canceled. You confirmed you are safe at %1$s.</string>
     <string name="status_no_contact_title">Warning: No contact</string>
     <string name="status_no_contact_msg">Add an emergency contact to enable alert notifications.</string>
-    <string name="status_possible_fall_title">Possible fall detected!</string>
-    <string name="status_possible_fall_msg">Confirm you are safe before the alert is sent.</string>
     <string name="status_alert_sent_title">Alert triggered</string>
     <string name="status_alert_sent_default">An emergency alert has been triggered.</string>
     <string name="status_alert_sent_time_fmt">The alert was triggered at %1$s.</string>
@@ -43,12 +41,12 @@
     <string name="alert_seconds">seconds</string>
     <string name="alert_message">If this was a false alarm, press the green button below to cancel the alert.</string>
     <string name="btn_im_ok">I\'m OK</string>
-    <string name="toast_alert_canceled">Alert canceled. You are safe!</string>
-    <string name="alert_sent_title">Alert sent!</string>
+    <string name="toast_alert_canceled">Alert canceled.</string>
+    <string name="alert_sent_title">Alert triggered!</string>
     <string name="alert_sent_subtitle">Confirmation time has expired.</string>
     <string name="alert_sent_emergency_label">emergency</string>
-    <string name="alert_sent_with_contact_fmt">The responsible contact (%1$s - %2$s) was notified at %3$s.</string>
-    <string name="alert_sent_no_contact_fmt">The alert was triggered at %1$s. Add a responsible contact from the main screen.</string>
+    <string name="alert_sent_with_contact_fmt">The alert was triggered at %1$s. Emergency contacts are configured.</string>
+    <string name="alert_sent_no_contact_fmt">The alert was triggered at %1$s. You have no emergency contacts. Add at least one contact.</string>
     <string name="btn_back_home">Back to home screen</string>
 
     <!-- Sensors & detection screen -->

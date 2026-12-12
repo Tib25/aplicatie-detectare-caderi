@@ -10,8 +10,6 @@
     <string name="status_alert_canceled_fmt">Alertă anulată. Ai confirmat că ești în siguranță la ora %1$s.</string>
     <string name="status_no_contact_title">Atenție: Lipsă contact</string>
     <string name="status_no_contact_msg">Adaugă o persoană de contact pentru a putea trimite alerte.</string>
-    <string name="status_possible_fall_title">Posibilă cădere detectată!</string>
-    <string name="status_possible_fall_msg">Confirmă că ești în siguranță înainte să se trimită alerta.</string>
     <string name="status_alert_sent_title">Alertă declanșată</string>
     <string name="status_alert_sent_default">A fost declanșată o alertă de urgență.</string>
     <string name="status_alert_sent_time_fmt">Alerta a fost declanșată la ora %1$s.</string>
@@ -43,12 +41,12 @@
     <string name="alert_seconds">secunde</string>
     <string name="alert_message">Dacă a fost o alarmă falsă, apasă butonul verde de mai jos pentru a anula alerta.</string>
     <string name="btn_im_ok">Sunt bine</string>
-    <string name="toast_alert_canceled">Alertă anulată. Ești în siguranță!</string>
-    <string name="alert_sent_title">Alertă trimisă!</string>
+    <string name="toast_alert_canceled">Alertă anulată.</string>
+    <string name="alert_sent_title">Alertă declanșată!</string>
     <string name="alert_sent_subtitle">Timpul de confirmare a expirat.</string>
     <string name="alert_sent_emergency_label">urgență</string>
-    <string name="alert_sent_with_contact_fmt">Persoana responsabilă (%1$s - %2$s) a fost notificată la ora %3$s.</string>
-    <string name="alert_sent_no_contact_fmt">Alerta a fost declanșată la ora %1$s. Adaugă un contact responsabil din ecranul principal.</string>
+    <string name="alert_sent_with_contact_fmt">Alerta a fost declanșată la ora %1$s. Ai contacte de urgență configurate.</string>
+    <string name="alert_sent_no_contact_fmt">Alerta a fost declanșată la ora %1$s. Nu ai contacte de urgență. Adaugă cel puțin un contact.</string>
     <string name="btn_back_home">Înapoi la ecranul principal</string>
 
     <!-- Ecran senzori si detectie -->

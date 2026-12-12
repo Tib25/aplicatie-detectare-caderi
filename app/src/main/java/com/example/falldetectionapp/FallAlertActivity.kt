@@ -24,6 +24,7 @@ import androidx.core.view.WindowInsetsCompat
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import org.json.JSONArray
 
 class FallAlertActivity : AppCompatActivity() {
 
@@ -199,9 +200,16 @@ class FallAlertActivity : AppCompatActivity() {
             .putBoolean("just_confirmed", false)
             .apply()
 
+        //citim lista contactelor salvate in memoria locala.
         val contactPrefs = getSharedPreferences("SafeStepContacts", MODE_PRIVATE)
-        val responsibleName = contactPrefs.getString("responsible_name", "") ?: ""
-        val responsiblePhone = contactPrefs.getString("responsible_phone", "") ?: ""
+        val savedContacts = contactPrefs.getString("contacts", null)
+
+        //verificam daca exista cel putin un contact de urgenta.
+        val hasContacts = try {
+            savedContacts != null && JSONArray(savedContacts).length() > 0
+        } catch (e: Exception) {
+            false
+        }
 
         fallAlertRoot.setBackgroundColor(Color.parseColor("#F9D6D5"))
         styleCountdownCircle(
@@ -217,8 +225,9 @@ class FallAlertActivity : AppCompatActivity() {
         tvSecondsLabel.text = getString(R.string.alert_sent_emergency_label)
         tvSecondsLabel.setTextColor(Color.parseColor("#FFCDD2"))
 
-        tvAlertMessage.text = if (responsibleName.isNotEmpty() && responsiblePhone.isNotEmpty()) {
-            getString(R.string.alert_sent_with_contact_fmt, responsibleName, responsiblePhone, currentTime)
+        //afisam mesajul in functie de existenta contactelor de urgenta.
+        tvAlertMessage.text = if (hasContacts) {
+            getString(R.string.alert_sent_with_contact_fmt, currentTime)
         } else {
             getString(R.string.alert_sent_no_contact_fmt, currentTime)
         }
