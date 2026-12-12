@@ -61,9 +61,9 @@ class ContactsActivity : AppCompatActivity() {
     private fun displayContacts(search: String = "") {
         llContacts.removeAllViews()
 
-        val filteredContacts = contacts
-            .filter { it.name.contains(search, ignoreCase = true) }
-            .sortedByDescending { it.isResponsible } // responsabilul apare primul in lista
+        val filteredContacts = contacts.filter {
+            it.name.contains(search, ignoreCase = true)
+        }
 
         if (filteredContacts.isEmpty()) {
             val emptyText = TextView(this).apply {
@@ -81,19 +81,14 @@ class ContactsActivity : AppCompatActivity() {
 
         filteredContacts.forEach { contact ->
             val contactButton = Button(this).apply {
-                text = if (contact.isResponsible) {
-                    "★ ${contact.name} (Responsabil)\n${contact.phone}"
-                } else {
-                    "${contact.name}\n${contact.phone}"
-                }
+                text = "${contact.name}\n${contact.phone}"
                 textSize = 16f
                 gravity = Gravity.CENTER_VERTICAL
                 isAllCaps = false
 
-                val bgColor = if (contact.isResponsible) "#C3E0F7" else "#DCEAF5"
                 setBackgroundTintList(
                     android.content.res.ColorStateList.valueOf(
-                        android.graphics.Color.parseColor(bgColor)
+                        android.graphics.Color.parseColor("#DCEAF5")
                     )
                 )
 
@@ -139,16 +134,8 @@ class ContactsActivity : AppCompatActivity() {
             setText(contact?.phone ?: "")
         }
 
-        val responsibleCheckBox = CheckBox(this).apply {
-            text = "Setează ca responsabil principal"
-            // Daca nu exista inca niciun responsabil, bifam automat la adaugare
-            isChecked = contact?.isResponsible ?: contacts.none { it.isResponsible }
-            setPadding(0, 12, 0, 8)
-        }
-
         layout.addView(nameInput)
         layout.addView(phoneInput)
-        layout.addView(responsibleCheckBox)
 
         val errorMessage = TextView(this).apply {
             textSize = 12f
@@ -213,29 +200,20 @@ class ContactsActivity : AppCompatActivity() {
                     return@setOnClickListener
                 }
 
-                val isResponsible = responsibleCheckBox.isChecked
-
-                // Daca aceasta persoana devine responsabil, scoatem marcajul de la ceilalti
-                if (isResponsible) {
-                    for (i in contacts.indices) {
-                        if (contacts[i].isResponsible) {
-                            contacts[i] = contacts[i].copy(isResponsible = false)
-                        }
-                    }
-                }
-
                 if (contact == null) {
                     contacts.add(
-                        Contact(UUID.randomUUID().toString(), name, phone, isResponsible)
+                        Contact(
+                            id = UUID.randomUUID().toString(),
+                            name = name,
+                            phone = phone
+                        )
                     )
                 } else {
                     val index = contacts.indexOfFirst { it.id == contact.id }
-
                     if (index != -1) {
                         contacts[index] = contact.copy(
                             name = name,
-                            phone = phone,
-                            isResponsible = isResponsible
+                            phone = phone
                         )
                     }
                 }
@@ -252,11 +230,9 @@ class ContactsActivity : AppCompatActivity() {
 
     // functie ce afiseaza informatiile unei persoane atunci cand utilizatorul apasa pe contactul respectiv
     private fun showContactDetails(contact: Contact) {
-        val roleInfo = if (contact.isResponsible) "\nRol: Responsabil principal" else ""
-
         AlertDialog.Builder(this)
             .setTitle(contact.name)
-            .setMessage("Număr de telefon: ${contact.phone}$roleInfo")
+            .setMessage("Număr de telefon: ${contact.phone}")
             .setPositiveButton("Editează") { _, _ ->
                 showContactDialog(contact)
             }
@@ -290,26 +266,22 @@ class ContactsActivity : AppCompatActivity() {
             }
     }
 
-    // functie ce salveaza contactele si numarul responsabilului principal
+    //functie ce salveaza contactele in memoria locala a aplicatiei
     private fun saveContacts() {
         val array = JSONArray()
-
         contacts.forEach { contact ->
             val obj = JSONObject()
             obj.put("id", contact.id)
             obj.put("name", contact.name)
             obj.put("phone", contact.phone)
-            obj.put("isResponsible", contact.isResponsible)
             array.put(obj)
         }
-
-        val responsible = contacts.firstOrNull { it.isResponsible }
 
         getSharedPreferences("SafeStepContacts", MODE_PRIVATE)
             .edit()
             .putString("contacts", array.toString())
-            .putString("responsible_name", responsible?.name ?: "")
-            .putString("responsible_phone", responsible?.phone ?: "")
+            .remove("responsible_name")
+            .remove("responsible_phone")
             .apply()
     }
 
@@ -328,10 +300,9 @@ class ContactsActivity : AppCompatActivity() {
 
                 contacts.add(
                     Contact(
-                        obj.getString("id"),
-                        obj.getString("name"),
-                        obj.getString("phone"),
-                        obj.optBoolean("isResponsible", false)
+                        id = obj.getString("id"),
+                        name = obj.getString("name"),
+                        phone = obj.getString("phone")
                     )
                 )
             }
