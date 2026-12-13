@@ -25,7 +25,8 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import org.json.JSONArray
-
+import androidx.activity.OnBackPressedCallback
+import android.os.SystemClock
 class FallAlertActivity : AppCompatActivity() {
 
     companion object {
@@ -47,11 +48,17 @@ class FallAlertActivity : AppCompatActivity() {
     private var toneGenerator: ToneGenerator? = null
     private var isAlertActive = true
     private var isFlashHigh = false
+    private var countdownEndTime: Long = 0L
+    private var isSimulation = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_fall_alert)
+        if (savedInstanceState != null) {
+            countdownEndTime = savedInstanceState.getLong("countdown_end_time", 0L)
+            isAlertActive = savedInstanceState.getBoolean("is_alert_active", true)
+        }
 
         fallAlertRoot = findViewById(R.id.fallAlertRoot)
         tvSimulationBadge = findViewById(R.id.tvSimulationBadge)
@@ -69,7 +76,7 @@ class FallAlertActivity : AppCompatActivity() {
             insets
         }
 
-        val isSimulation = intent.getBooleanExtra(EXTRA_IS_SIMULATION, false)
+        isSimulation = intent.getBooleanExtra(EXTRA_IS_SIMULATION, false)
         if (isSimulation) {
             tvSimulationBadge.visibility = View.VISIBLE
             tvSimulationBadge.background = GradientDrawable().apply {
@@ -84,10 +91,12 @@ class FallAlertActivity : AppCompatActivity() {
             borderColor = Color.parseColor("#C62828")
         )
 
-        toneGenerator = try {
-            ToneGenerator(AudioManager.STREAM_ALARM, 100)
-        } catch (e: Exception) {
-            null
+        if (isAlertActive) {
+            toneGenerator = try {
+                ToneGenerator(AudioManager.STREAM_ALARM, 100)
+            } catch (e: Exception) {
+                null
+            }
         }
 
         btnImOk.setOnClickListener {
@@ -97,13 +106,43 @@ class FallAlertActivity : AppCompatActivity() {
                 finish()
             }
         }
+        //prevenim inchiderea accidentala a alertei in timpul numaratorii inverse.
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                if (!isAlertActive) {
+                    finish()
+                }
+            }
+        })
 
-        startCountdown()
+        //restauram interfata in functie de starea alertei.
+        if (isAlertActive) {
+            startCountdown()
+        } else {
+            val statusPrefs = getSharedPreferences("SafeStepStatus", MODE_PRIVATE)
+            val lastAlertTime = statusPrefs.getString("last_alert_time", "") ?: ""
+
+            showTriggeredAlert(lastAlertTime)
+        }
     }
 
     private fun startCountdown() {
         countDownTimer?.cancel()
-        countDownTimer = object : CountDownTimer(COUNTDOWN_SECONDS * 1000L, 1000L) {
+
+        //stabilim momentul expirarii doar la pornirea initiala a alertei.
+        if (countdownEndTime == 0L) {
+            countdownEndTime = SystemClock.elapsedRealtime() + COUNTDOWN_SECONDS * 1000L
+        }
+
+        //calculam timpul ramas pana la expirarea alertei.
+        val remainingTime = countdownEndTime - SystemClock.elapsedRealtime()
+
+        if (remainingTime <= 0L) {
+            onAlertTriggered()
+            return
+        }
+
+        countDownTimer = object : CountDownTimer(remainingTime, 1000L) {
 
             override fun onTick(millisUntilFinished: Long) {
                 val secondsLeft = (millisUntilFinished + 999L) / 1000L
@@ -200,6 +239,11 @@ class FallAlertActivity : AppCompatActivity() {
             .putBoolean("just_confirmed", false)
             .apply()
 
+        showTriggeredAlert(currentTime)
+    }
+
+    //afisam starea alertei expirate fara sa salvam din nou evenimentul.
+    private fun showTriggeredAlert(currentTime: String) {
         //citim lista contactelor salvate in memoria locala.
         val contactPrefs = getSharedPreferences("SafeStepContacts", MODE_PRIVATE)
         val savedContacts = contactPrefs.getString("contacts", null)
@@ -238,12 +282,28 @@ class FallAlertActivity : AppCompatActivity() {
     }
 
     private fun stopAlertEffects() {
+        //oprim numaratoarea inversa.
         countDownTimer?.cancel()
         countDownTimer = null
+
+        //oprim sunetul de avertizare.
         try {
             toneGenerator?.stopTone()
-        } catch (e: Exception) {
-            // Ignoram
+        } catch (e: Exception) { //continuam chiar daca sunetul nu poate fi oprit
+        }
+        //oprim vibratia de avertizare.
+        try {
+            val vibrator = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                val vibratorManager =
+                    getSystemService(Context.VIBRATOR_MANAGER_SERVICE) as VibratorManager
+                vibratorManager.defaultVibrator
+            } else {
+                @Suppress("DEPRECATION")
+                getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
+            }
+
+            vibrator.cancel()
+        } catch (e: Exception) { //continuam daca dispozitivul nu permite oprirea vibratiei.
         }
     }
 
@@ -257,6 +317,14 @@ class FallAlertActivity : AppCompatActivity() {
 
     private fun dpToPx(dp: Int): Int {
         return (dp * resources.displayMetrics.density).toInt()
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        //salvam starea alertei inainte de recrearea activitatii.
+        outState.putLong("countdown_end_time", countdownEndTime)
+        outState.putBoolean("is_alert_active", isAlertActive)
+
+        super.onSaveInstanceState(outState)
     }
 
     override fun onDestroy() {
