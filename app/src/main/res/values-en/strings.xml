@@ -121,4 +121,25 @@
     <string name="location_maps_fmt">Map link: %1$s</string>
     <string name="btn_refresh_location">Refresh location</string>
     <string name="btn_open_location_settings">Location / app settings</string>
+
+    <!-- Emergency contacts -->
+    <string name="contacts_empty">You have no emergency contacts yet.</string>
+    <string name="contacts_not_found">No contacts found.</string>
+    <string name="contact_name_hint">Full name</string>
+    <string name="contact_phone_hint">Phone number (10 digits)</string>
+    <string name="contact_add_title">Add contact</string>
+    <string name="contact_edit_title">Edit contact</string>
+    <string name="contact_save">Save</string>
+    <string name="contact_cancel">Cancel</string>
+    <string name="contact_error_required">Please fill in the required fields.</string>
+    <string name="contact_error_name">Please enter the contact name.</string>
+    <string name="contact_error_phone">The phone number must contain 10 digits and start with 0.</string>
+    <string name="contact_phone_fmt">Phone number: %1$s</string>
+    <string name="contact_edit">Edit</string>
+    <string name="contact_close">Close</string>
+    <string name="contact_delete">Delete</string>
+    <string name="contact_delete_title">Delete contact</string>
+    <string name="contact_delete_message">Are you sure you want to delete this contact?</string>
+    <string name="contacts_search_hint">Search for a contact...</string>
+    <string name="contacts_add_button">+ Add contact</string>
 </resources>

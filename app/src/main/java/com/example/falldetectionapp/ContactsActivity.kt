@@ -68,9 +68,9 @@ class ContactsActivity : AppCompatActivity() {
         if (filteredContacts.isEmpty()) {
             val emptyText = TextView(this).apply {
                 text = if (search.isEmpty()) {
-                    "Nu ai încă persoane de contact."
+                    getString(R.string.contacts_empty)
                 } else {
-                    "Nu am găsit niciun contact."
+                    getString(R.string.contacts_not_found)
                 }
                 textSize = 16f
                 gravity = Gravity.CENTER
@@ -119,13 +119,13 @@ class ContactsActivity : AppCompatActivity() {
         }
 
         val nameInput = EditText(this).apply {
-            hint = "Nume și prenume"
+            hint = getString(R.string.contact_name_hint)
             setSingleLine(true)
             setText(contact?.name ?: "")
         }
 
         val phoneInput = EditText(this).apply {
-            hint = "Număr de telefon (10 cifre)"
+            hint = getString(R.string.contact_phone_hint)
             inputType = android.text.InputType.TYPE_CLASS_NUMBER
             filters = arrayOf(
                 android.text.InputFilter.LengthFilter(10)
@@ -147,10 +147,13 @@ class ContactsActivity : AppCompatActivity() {
         layout.addView(errorMessage)
 
         val dialog = AlertDialog.Builder(this)
-            .setTitle(if (contact == null) "Adaugă persoană" else "Editează persoana")
+            .setTitle(
+                if (contact == null) R.string.contact_add_title
+                else R.string.contact_edit_title
+            )
             .setView(layout)
-            .setPositiveButton("Salvează", null)
-            .setNegativeButton("Anulează", null)
+            .setPositiveButton(R.string.contact_save, null)
+            .setNegativeButton(R.string.contact_cancel, null)
             .create()
 
         dialog.setOnShowListener {
@@ -159,7 +162,7 @@ class ContactsActivity : AppCompatActivity() {
                 val phone = phoneInput.text.toString().trim()
 
                 if (name.isEmpty() && phone.isEmpty()) {
-                    errorMessage.text = "Completați câmpurile obligatorii."
+                    errorMessage.text = getString(R.string.contact_error_required)
                     errorMessage.visibility = android.view.View.VISIBLE
 
                     android.os.Handler(mainLooper).postDelayed({
@@ -174,7 +177,7 @@ class ContactsActivity : AppCompatActivity() {
                         android.content.res.ColorStateList.valueOf(
                             android.graphics.Color.parseColor("#D94343")
                         )
-                    errorMessage.text = "Introduceți numele persoanei."
+                    errorMessage.text = getString(R.string.contact_error_name)
                     errorMessage.visibility = android.view.View.VISIBLE
 
                     android.os.Handler(mainLooper).postDelayed({
@@ -189,8 +192,7 @@ class ContactsActivity : AppCompatActivity() {
                         android.content.res.ColorStateList.valueOf(
                             android.graphics.Color.parseColor("#D94343")
                         )
-                    errorMessage.text =
-                        "Numărul trebuie să conțină 10 cifre și să înceapă cu 0."
+                    errorMessage.text = getString(R.string.contact_error_phone)
                     errorMessage.visibility = android.view.View.VISIBLE
 
                     android.os.Handler(mainLooper).postDelayed({
@@ -232,12 +234,12 @@ class ContactsActivity : AppCompatActivity() {
     private fun showContactDetails(contact: Contact) {
         AlertDialog.Builder(this)
             .setTitle(contact.name)
-            .setMessage("Număr de telefon: ${contact.phone}")
-            .setPositiveButton("Editează") { _, _ ->
+            .setMessage(getString(R.string.contact_phone_fmt, contact.phone))
+            .setPositiveButton(R.string.contact_edit) { _, _ ->
                 showContactDialog(contact)
             }
-            .setNegativeButton("Închide", null)
-            .setNeutralButton("Șterge", null)
+            .setNegativeButton(R.string.contact_close, null)
+            .setNeutralButton(R.string.contact_delete, null)
             .create()
             .apply {
                 setOnShowListener {
@@ -248,10 +250,10 @@ class ContactsActivity : AppCompatActivity() {
 
                         setOnClickListener {
                             AlertDialog.Builder(this@ContactsActivity)
-                                .setTitle("Ștergere contact")
-                                .setMessage("Sigur dorești să ștergi?")
-                                .setNegativeButton("Anulează", null)
-                                .setPositiveButton("Șterge") { _, _ ->
+                                .setTitle(R.string.contact_delete_title)
+                                .setMessage(R.string.contact_delete_message)
+                                .setNegativeButton(R.string.contact_cancel, null)
+                                .setPositiveButton(R.string.contact_delete) { _, _ ->
                                     contacts.removeAll { it.id == contact.id }
                                     saveContacts()
                                     displayContacts(etSearchContact.text.toString())

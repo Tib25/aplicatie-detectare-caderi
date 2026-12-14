@@ -11,12 +11,12 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:backgroundTint="#347FA8"
-        android:text="Înapoi" />
+        android:text="@string/btn_back" />
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Persoane de contact"
+        android:text="@string/btn_contacts"
         android:textSize="26sp"
         android:textStyle="bold"
         android:textColor="#000000"
@@ -26,7 +26,7 @@
         android:id="@+id/etSearchContact"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Caută o persoană..."
+        android:hint="@string/contacts_search_hint"
         android:drawableStart="@android:drawable/ic_menu_search"
         android:padding="12dp"
         android:singleLine="true" />
@@ -49,7 +49,7 @@
         android:id="@+id/btnAddContact"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="+ Adaugă persoană"
+        android:text="@string/contacts_add_button"
         android:backgroundTint="#347FA8"
         android:textSize="16sp" />
 

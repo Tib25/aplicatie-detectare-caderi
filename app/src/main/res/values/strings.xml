@@ -121,4 +121,25 @@
     <string name="location_maps_fmt">Link hartă: %1$s</string>
     <string name="btn_refresh_location">Actualizează locația</string>
     <string name="btn_open_location_settings">Setări locație / aplicație</string>
+
+    <!-- Persoane de contact -->
+    <string name="contacts_empty">Nu ai încă persoane de contact.</string>
+    <string name="contacts_not_found">Nu am găsit niciun contact.</string>
+    <string name="contact_name_hint">Nume și prenume</string>
+    <string name="contact_phone_hint">Număr de telefon (10 cifre)</string>
+    <string name="contact_add_title">Adaugă persoană</string>
+    <string name="contact_edit_title">Editează persoana</string>
+    <string name="contact_save">Salvează</string>
+    <string name="contact_cancel">Anulează</string>
+    <string name="contact_error_required">Completați câmpurile obligatorii.</string>
+    <string name="contact_error_name">Introduceți numele persoanei.</string>
+    <string name="contact_error_phone">Numărul trebuie să conțină 10 cifre și să înceapă cu 0.</string>
+    <string name="contact_phone_fmt">Număr de telefon: %1$s</string>
+    <string name="contact_edit">Editează</string>
+    <string name="contact_close">Închide</string>
+    <string name="contact_delete">Șterge</string>
+    <string name="contact_delete_title">Ștergere contact</string>
+    <string name="contact_delete_message">Sigur dorești să ștergi?</string>
+    <string name="contacts_search_hint">Caută o persoană...</string>
+    <string name="contacts_add_button">+ Adaugă persoană</string>
 </resources>
