@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/settingsRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#EFF6FC"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_title"
+            android:textSize="32sp"
+            android:textStyle="bold"
+            android:textColor="#183B5B"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="20dp"/>
+
+        <!-- Card selectare limba -->
+        <LinearLayout
+            android:id="@+id/llLanguageCard"
+            android:layout_width="320dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="18dp"
+            android:layout_marginBottom="18dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/settings_language_card_title"
+                android:textSize="21sp"
+                android:textStyle="bold"
+                android:textColor="#183B5B"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/settings_language_subtitle"
+                android:textSize="15sp"
+                android:textColor="#334E68"
+                android:layout_marginTop="6dp"/>
+
+            <TextView
+                android:id="@+id/tvCurrentLanguage"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/settings_current_language_ro"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="#2E7D32"
+                android:layout_marginTop="10dp"
+                android:layout_marginBottom="14dp"/>
+
+            <Button
+                android:id="@+id/btnSelectRo"
+                android:layout_width="match_parent"
+                android:layout_height="62dp"
+                android:text="@string/btn_lang_ro"
+                android:textSize="19sp"
+                android:textStyle="bold"
+                android:textAllCaps="false"
+                android:layout_marginBottom="10dp"/>
+
+            <Button
+                android:id="@+id/btnSelectEn"
+                android:layout_width="match_parent"
+                android:layout_height="62dp"
+                android:text="@string/btn_lang_en"
+                android:textSize="19sp"
+                android:textStyle="bold"
+                android:textAllCaps="false"/>
+        </LinearLayout>
+
+        <!-- Card informatii aplicatie -->
+        <LinearLayout
+            android:id="@+id/llAppInfoCard"
+            android:layout_width="320dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="18dp"
+            android:layout_marginBottom="24dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/settings_info_title"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:textColor="#183B5B"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/settings_info_desc"
+                android:textSize="15sp"
+                android:textColor="#334E68"
+                android:layout_marginTop="8dp"/>
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnBackFromSettings"
+            android:layout_width="320dp"
+            android:layout_height="64dp"
+            android:text="@string/btn_back"
+            android:textSize="19sp"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#5A7D95"/>
+
+    </LinearLayout>
+</ScrollView>

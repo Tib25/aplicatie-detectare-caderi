@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/sensorsRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#EFF6FC"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/sensors_title"
+            android:textSize="30sp"
+            android:textStyle="bold"
+            android:textColor="#183B5B"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="20dp"/>
+
+        <LinearLayout
+            android:id="@+id/llDetectionCard"
+            android:layout_width="320dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:layout_marginBottom="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/sensors_detection_title"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:textColor="#183B5B"/>
+
+            <TextView
+                android:id="@+id/tvDetectionStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/sensors_monitoring_active"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="#2E7D32"
+                android:layout_marginTop="6dp"/>
+
+            <TextView
+                android:id="@+id/tvCurrentThreshold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Prag accelerație: 18.0 m/s² | Giroscop: 2.5 rad/s"
+                android:textSize="14sp"
+                android:textColor="#334E68"
+                android:layout_marginTop="6dp"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="10dp"
+                android:layout_marginBottom="10dp">
+
+                <Button
+                    android:id="@+id/btnThresholdLow"
+                    android:layout_width="0dp"
+                    android:layout_height="46dp"
+                    android:layout_weight="1"
+                    android:text="14 m/s²"
+                    android:textSize="13sp"
+                    android:textAllCaps="false"
+                    android:padding="0dp"
+                    android:layout_marginEnd="6dp"/>
+
+                <Button
+                    android:id="@+id/btnThresholdMedium"
+                    android:layout_width="0dp"
+                    android:layout_height="46dp"
+                    android:layout_weight="1"
+                    android:text="18 m/s²"
+                    android:textSize="13sp"
+                    android:textAllCaps="false"
+                    android:padding="0dp"
+                    android:layout_marginEnd="6dp"/>
+
+                <Button
+                    android:id="@+id/btnThresholdHigh"
+                    android:layout_width="0dp"
+                    android:layout_height="46dp"
+                    android:layout_weight="1"
+                    android:text="24 m/s²"
+                    android:textSize="13sp"
+                    android:textAllCaps="false"
+                    android:padding="0dp"/>
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvSuddenMovementStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/sensors_sudden_normal"
+                android:textSize="15sp"
+                android:textColor="#334E68"
+                android:layout_marginTop="4dp"/>
+
+            <TextView
+                android:id="@+id/tvOrientationChangeStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/sensors_orient_normal"
+                android:textSize="15sp"
+                android:textColor="#334E68"
+                android:layout_marginTop="4dp"/>
+
+            <Button
+                android:id="@+id/btnToggleDetection"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:text="@string/btn_stop_detection"
+                android:textSize="16sp"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#C77700"
+                android:layout_marginTop="12dp"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/llAccelerometerCard"
+            android:layout_width="320dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:layout_marginBottom="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/sensors_acc_card_title"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:textColor="#183B5B"/>
+
+            <TextView
+                android:id="@+id/tvAccX"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Axa X: 0.00 m/s²"
+                android:textSize="16sp"
+                android:textColor="#334E68"
+                android:layout_marginTop="8dp"/>
+
+            <TextView
+                android:id="@+id/tvAccY"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Axa Y: 0.00 m/s²"
+                android:textSize="16sp"
+                android:textColor="#334E68"
+                android:layout_marginTop="4dp"/>
+
+            <TextView
+                android:id="@+id/tvAccZ"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Axa Z: 0.00 m/s²"
+                android:textSize="16sp"
+                android:textColor="#334E68"
+                android:layout_marginTop="4dp"/>
+
+            <TextView
+                android:id="@+id/tvAccMagnitude"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Magnitudine totală: 0.00 m/s²"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="#183B5B"
+                android:layout_marginTop="8dp"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/llGyroscopeCard"
+            android:layout_width="320dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:layout_marginBottom="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/sensors_gyro_card_title"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:textColor="#183B5B"/>
+
+            <TextView
+                android:id="@+id/tvGyroX"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Axa X: 0.00 rad/s"
+                android:textSize="16sp"
+                android:textColor="#334E68"
+                android:layout_marginTop="8dp"/>
+
+            <TextView
+                android:id="@+id/tvGyroY"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Axa Y: 0.00 rad/s"
+                android:textSize="16sp"
+                android:textColor="#334E68"
+                android:layout_marginTop="4dp"/>
+
+            <TextView
+                android:id="@+id/tvGyroZ"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Axa Z: 0.00 rad/s"
+                android:textSize="16sp"
+                android:textColor="#334E68"
+                android:layout_marginTop="4dp"/>
+
+            <TextView
+                android:id="@+id/tvGyroMagnitude"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Viteză rotație totală: 0.00 rad/s"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="#183B5B"
+                android:layout_marginTop="8dp"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/llHardwareCard"
+            android:layout_width="320dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:layout_marginBottom="24dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/sensors_hw_card_title"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:textColor="#183B5B"/>
+
+            <TextView
+                android:id="@+id/tvAccelerometerAvailability"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/sensors_hw_acc_avail"
+                android:textSize="16sp"
+                android:textColor="#334E68"
+                android:layout_marginTop="8dp"/>
+
+            <TextView
+                android:id="@+id/tvGyroscopeAvailability"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/sensors_hw_gyro_avail"
+                android:textSize="16sp"
+                android:textColor="#334E68"
+                android:layout_marginTop="4dp"/>
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnBackFromSensors"
+            android:layout_width="320dp"
+            android:layout_height="64dp"
+            android:text="@string/btn_back"
+            android:textSize="19sp"
+            android:textAllCaps="false"
+            android:backgroundTint="#5A7D95"/>
+
+    </LinearLayout>
+</ScrollView>

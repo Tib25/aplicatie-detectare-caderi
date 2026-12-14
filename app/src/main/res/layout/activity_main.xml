@@ -12,16 +12,16 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="SafeStep"
+        android:text="@string/app_name"
         android:textSize="44sp"
         android:textStyle="bold"
         android:textColor="#183B5B"
-        android:layout_marginTop="28dp"/>
+        android:layout_marginTop="24dp"/>
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Bună ziua!"
+        android:text="@string/main_greeting"
         android:textSize="26sp"
         android:textColor="#347B83"
         android:layout_marginTop="6dp"/>
@@ -33,7 +33,7 @@
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:padding="16dp"
-        android:layout_marginTop="20dp">
+        android:layout_marginTop="18dp">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -51,7 +51,7 @@
                 android:id="@+id/tvStatusTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Stare: În siguranță"
+                android:text="@string/status_safe_title"
                 android:textSize="20sp"
                 android:textStyle="bold"
                 android:textColor="#183B5B"/>
@@ -61,7 +61,7 @@
             android:id="@+id/tvStatusMessage"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Monitorizarea este pregătită."
+            android:text="@string/status_safe_default"
             android:textSize="16sp"
             android:textColor="#334E68"
             android:layout_marginTop="6dp"/>
@@ -72,36 +72,66 @@
         android:layout_height="0dp"
         android:layout_weight="1"/>
 
-    <Button
-        android:id="@+id/btnSimulateFall"
+    <LinearLayout
         android:layout_width="320dp"
-        android:layout_height="72dp"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginBottom="14dp">
+
+        <Button
+            android:id="@+id/btnSimulateFall"
+            android:layout_width="0dp"
+            android:layout_height="64dp"
+            android:layout_weight="1"
+            android:text="@string/btn_simulate"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textAllCaps="false"
+            android:backgroundTint="#D94343"
+            android:layout_marginEnd="8dp"/>
+
+        <Button
+            android:id="@+id/btnSensors"
+            android:layout_width="0dp"
+            android:layout_height="64dp"
+            android:layout_weight="1"
+            android:text="@string/btn_sensors"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textAllCaps="false"
+            android:backgroundTint="#183B5B"
+            android:layout_marginStart="8dp"/>
+    </LinearLayout>
+
+    <Button
+        android:id="@+id/btnLocation"
+        android:layout_width="320dp"
+        android:layout_height="64dp"
         android:layout_gravity="center"
-        android:text="Simulează cădere"
-        android:textSize="22sp"
-        android:textStyle="bold"
+        android:text="@string/btn_location"
+        android:textSize="20sp"
         android:textAllCaps="false"
-        android:backgroundTint="#D94343"
-        android:layout_marginBottom="18dp"/>
+        android:backgroundTint="#2B6CB0"
+        android:layout_marginBottom="14dp"/>
 
     <Button
         android:id="@+id/btnContact"
         android:layout_width="320dp"
-        android:layout_height="72dp"
+        android:layout_height="64dp"
         android:layout_gravity="center"
-        android:text="Persoane de contact"
-        android:textSize="22sp"
+        android:text="@string/btn_contacts"
+        android:textSize="20sp"
         android:textAllCaps="false"
         android:backgroundTint="#347FA8"
-        android:layout_marginBottom="16dp"/>
+        android:layout_marginBottom="14dp"/>
 
     <Button
         android:id="@+id/btnSettings"
         android:layout_width="320dp"
-        android:layout_height="72dp"
+        android:layout_height="64dp"
         android:layout_gravity="center"
-        android:text="Setări"
-        android:textSize="22sp"
+        android:text="@string/btn_settings"
+        android:textSize="20sp"
         android:textAllCaps="false"
         android:backgroundTint="#347FA8"/>
 
