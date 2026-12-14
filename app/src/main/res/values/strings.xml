@@ -57,6 +57,7 @@
     <string name="sensors_detection_title">Detecție automată</string>
     <string name="sensors_monitoring_active">Monitorizare activă</string>
     <string name="sensors_monitoring_paused">Monitorizare oprită</string>
+    <string name="sensors_monitoring_unavailable">Monitorizare indisponibilă. Dispozitivul nu are toți senzorii necesari.</string>
     <string name="btn_stop_detection">Oprește detecția</string>
     <string name="btn_start_detection">Pornește detecția</string>
     <string name="sensors_threshold_fmt">Prag accelerație: %1$.1f m/s² | Giroscop: %2$.1f rad/s</string>

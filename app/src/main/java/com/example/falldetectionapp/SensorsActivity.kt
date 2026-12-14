@@ -48,6 +48,10 @@ class SensorsActivity : AppCompatActivity(), SensorEventListener {
     private lateinit var sensorManager: SensorManager
     private var accelerometer: Sensor? = null
     private var gyroscope: Sensor? = null
+    //verificam daca dispozitivul dispune de ambii senzori necesari detectiei
+    private fun hasRequiredSensors(): Boolean {
+        return accelerometer != null && gyroscope != null
+    }
 
     private lateinit var fallDetector: FallDetector
     private var isDetectionEnabled: Boolean = true
@@ -92,6 +96,8 @@ class SensorsActivity : AppCompatActivity(), SensorEventListener {
 
         val settingsPrefs = getSharedPreferences("SafeStepSettings", MODE_PRIVATE)
         val savedThreshold = settingsPrefs.getFloat("accel_threshold", FallDetector.DEFAULT_ACCEL_THRESHOLD)
+        isDetectionEnabled = settingsPrefs.getBoolean("detection_enabled", true) //incarcam ultima stare salvata a detectiei
+
         fallDetector = FallDetector(accelThreshold = savedThreshold)
 
         btnThresholdLow.setOnClickListener { updateAccelerationThreshold(FallDetector.THRESHOLD_LOW) }
@@ -100,7 +106,12 @@ class SensorsActivity : AppCompatActivity(), SensorEventListener {
 
         btnToggleDetection.setOnClickListener {
             isDetectionEnabled = !isDetectionEnabled
-            fallDetector.reset()
+            //salvam starea detectiei in memoria locala
+            settingsPrefs.edit()
+                .putBoolean("detection_enabled", isDetectionEnabled)
+                .apply()
+            //resetam complet starea algoritmului de detectie
+            fallDetector.resetDetection()
             updateDetectionControlsUI()
         }
 
@@ -168,7 +179,7 @@ class SensorsActivity : AppCompatActivity(), SensorEventListener {
                 val y = event.values[1]
                 val z = event.values[2]
 
-                val state = fallDetector.processAccelerometer(x, y, z)
+                val state = fallDetector.processAccelerometer(x, y, z, detectionEnabled = isDetectionEnabled && hasRequiredSensors())
 
                 tvAccX.text = getString(R.string.sensors_acc_x_fmt, x)
                 tvAccY.text = getString(R.string.sensors_acc_y_fmt, y)
@@ -183,7 +194,7 @@ class SensorsActivity : AppCompatActivity(), SensorEventListener {
                 val y = event.values[1]
                 val z = event.values[2]
 
-                val state = fallDetector.processGyroscope(x, y, z)
+                val state = fallDetector.processGyroscope(x, y, z, detectionEnabled = isDetectionEnabled && hasRequiredSensors())
 
                 tvGyroX.text = getString(R.string.sensors_gyro_x_fmt, x)
                 tvGyroY.text = getString(R.string.sensors_gyro_y_fmt, y)
@@ -281,6 +292,19 @@ class SensorsActivity : AppCompatActivity(), SensorEventListener {
     }
 
     private fun updateDetectionControlsUI() {
+        //dezactivam detectia daca dispozitivul nu are ambii senzori necesari.
+        if (!hasRequiredSensors()) {
+            tvDetectionStatus.text = getString(R.string.sensors_monitoring_unavailable)
+            tvDetectionStatus.setTextColor(Color.parseColor("#C62828"))
+            btnToggleDetection.isEnabled = false
+            updateDetectionIndicators(
+                suddenMovement = false,
+                orientationChange = false
+            )
+            return
+        }
+
+        btnToggleDetection.isEnabled = true
         if (isDetectionEnabled) {
             tvDetectionStatus.text = getString(R.string.sensors_monitoring_active)
             tvDetectionStatus.setTextColor(Color.parseColor("#2E7D32"))

@@ -57,6 +57,7 @@
     <string name="sensors_detection_title">Automatic detection</string>
     <string name="sensors_monitoring_active">Monitoring active</string>
     <string name="sensors_monitoring_paused">Monitoring paused</string>
+    <string name="sensors_monitoring_unavailable">Monitoring unavailable. The device does not have all the required sensors.</string>
     <string name="btn_stop_detection">Stop detection</string>
     <string name="btn_start_detection">Start detection</string>
     <string name="sensors_threshold_fmt">Acceleration threshold: %1$.1f m/s² | Gyroscope: %2$.1f rad/s</string>

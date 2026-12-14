@@ -1,6 +1,7 @@
 package com.example.falldetectionapp
 
 import kotlin.math.sqrt
+import android.os.SystemClock
 
 data class DetectionState(
     val accMagnitude: Float,
@@ -44,39 +45,63 @@ class FallDetector(
         x: Float,
         y: Float,
         z: Float,
-        currentTimeMs: Long = System.currentTimeMillis()
+        currentTimeMs: Long = SystemClock.elapsedRealtime(),
+        detectionEnabled: Boolean = true
     ): DetectionState {
         lastAccMagnitude = sqrt(x * x + y * y + z * z)
-        if (lastAccMagnitude >= accelThreshold) {
+
+        //inregistram miscarile bruste doar daca detectia este activa
+        if (detectionEnabled && lastAccMagnitude >= accelThreshold) {
             lastSuddenMovementTime = currentTimeMs
         }
-        return evaluateState(currentTimeMs)
+
+        return evaluateState(currentTimeMs, detectionEnabled)
     }
 
     fun processGyroscope(
         x: Float,
         y: Float,
         z: Float,
-        currentTimeMs: Long = System.currentTimeMillis()
+        currentTimeMs: Long = SystemClock.elapsedRealtime(),
+        detectionEnabled: Boolean = true
     ): DetectionState {
         lastGyroMagnitude = sqrt(x * x + y * y + z * z)
-        if (lastGyroMagnitude >= gyroThreshold) {
+
+        //inregistram rotatiile bruste doar daca detectia este activa
+        if (detectionEnabled && lastGyroMagnitude >= gyroThreshold) {
             lastOrientationChangeTime = currentTimeMs
         }
-        return evaluateState(currentTimeMs)
+
+        return evaluateState(currentTimeMs, detectionEnabled)
     }
 
-    fun reset() {
+    fun reset() { //resetam evenimentele de miscare si rotatie detectate anterior
         lastSuddenMovementTime = 0L
         lastOrientationChangeTime = 0L
     }
 
-    private fun evaluateState(now: Long): DetectionState {
+    fun resetDetection() { //resetam complet starea detectiei la pornirea sau oprirea manuala
+        reset()
+        lastFallTriggeredTime = 0L
+    }
+
+    private fun evaluateState(now: Long, detectionEnabled: Boolean): DetectionState {
+        //daca detectia este oprita returnam doar valorile senzorilor
+        if (!detectionEnabled) {
+            return DetectionState(
+                accMagnitude = lastAccMagnitude,
+                gyroMagnitude = lastGyroMagnitude,
+                suddenMovementDetected = false,
+                orientationChangeDetected = false,
+                fallDetected = false
+            )
+        }
         val hasSuddenMovement =
             lastSuddenMovementTime > 0L && (now - lastSuddenMovementTime) <= DETECTION_WINDOW_MS
         val hasOrientationChange =
             lastOrientationChangeTime > 0L && (now - lastOrientationChangeTime) <= DETECTION_WINDOW_MS
-        val canTrigger = (now - lastFallTriggeredTime) >= COOLDOWN_MS
+        //permitem prima alerta imediat, apoi respectam perioada de cooldown.
+        val canTrigger = lastFallTriggeredTime == 0L || (now - lastFallTriggeredTime) >= COOLDOWN_MS
 
         val isFall = hasSuddenMovement && hasOrientationChange && canTrigger
         if (isFall) {
