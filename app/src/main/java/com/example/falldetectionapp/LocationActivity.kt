@@ -40,11 +40,9 @@ class LocationActivity : AppCompatActivity(), LocationListener {
     private lateinit var tvAccuracy: TextView
     private lateinit var tvLastLocationTime: TextView
     private lateinit var tvMapsPreview: TextView
-
     private lateinit var btnRequestLocationPermission: Button
-
     private lateinit var locationManager: LocationManager
-
+    private var lastAcceptedLocationTime: Long = 0L //retinem momentul ultimei locatii acceptate
     private val requestLocationPermissionsLauncher = registerForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions()
     ) { permissions ->
@@ -145,18 +143,25 @@ class LocationActivity : AppCompatActivity(), LocationListener {
         }
     }
 
-    private fun hasLocationPermission(): Boolean {
-        val fineGranted = ContextCompat.checkSelfPermission(
+    //verificam permisiunea pentru locatia precisa
+    private fun hasFineLocationPermission(): Boolean {
+        return ContextCompat.checkSelfPermission(
             this,
             Manifest.permission.ACCESS_FINE_LOCATION
         ) == PackageManager.PERMISSION_GRANTED
+    }
 
-        val coarseGranted = ContextCompat.checkSelfPermission(
+    //verificam permisiunea pentru locatia aproximativa
+    private fun hasCoarseLocationPermission(): Boolean {
+        return ContextCompat.checkSelfPermission(
             this,
             Manifest.permission.ACCESS_COARSE_LOCATION
         ) == PackageManager.PERMISSION_GRANTED
+    }
 
-        return fineGranted || coarseGranted
+    //verificam daca avem cel putin o permisiune de localizare
+    private fun hasLocationPermission(): Boolean {
+        return hasFineLocationPermission() || hasCoarseLocationPermission()
     }
 
     private fun isGpsEnabled(): Boolean {
@@ -186,19 +191,25 @@ class LocationActivity : AppCompatActivity(), LocationListener {
         if (!hasLocationPermission()) return
 
         try {
-            val lastGps = locationManager.getLastKnownLocation(LocationManager.GPS_PROVIDER)
+            //accesam ultima locatie GPS doar daca avem permisiune pentru locatia precisa
+            val lastGps = if (hasFineLocationPermission() && isGpsEnabled()) {
+                locationManager.getLastKnownLocation(LocationManager.GPS_PROVIDER)
+            } else {
+                null
+            }
             val lastNetwork = if (locationManager.isProviderEnabled(LocationManager.NETWORK_PROVIDER)) {
                 locationManager.getLastKnownLocation(LocationManager.NETWORK_PROVIDER)
             } else {
                 null
             }
 
-            val initialLocation = lastGps ?: lastNetwork
+            val initialLocation = listOfNotNull(lastGps, lastNetwork).maxByOrNull { it.elapsedRealtimeNanos } //alegem cea mai recenta locatie disponibila.
             if (initialLocation != null) {
                 displayAndSaveLocation(initialLocation)
             }
 
-            if (locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER)) {
+            //solicitam actualizari GPS doar daca avem permisiune pentru locatia precisa
+            if (hasFineLocationPermission() && isGpsEnabled()) {
                 locationManager.requestLocationUpdates(
                     LocationManager.GPS_PROVIDER,
                     2000L,
@@ -233,10 +244,15 @@ class LocationActivity : AppCompatActivity(), LocationListener {
     }
 
     private fun displayAndSaveLocation(location: Location) {
+        if (!hasLocationPermission()) return //verificam daca mai avem permisiune pentru localizare
+        if (location.elapsedRealtimeNanos < lastAcceptedLocationTime) return //ignoram locatiile mai vechi decat ultima locatie acceptata.
+        lastAcceptedLocationTime = location.elapsedRealtimeNanos
         val lat = location.latitude
         val lon = location.longitude
         val accuracy = location.accuracy
-        val timeFormatted = SimpleDateFormat("HH:mm:ss", Locale.getDefault()).format(Date())
+        //folosim momentul real in care a fost obtinuta locatia
+        val timeFormatted = SimpleDateFormat("dd.MM.yyyy HH:mm:ss", Locale.getDefault())
+            .format(Date(location.time))
 
         val latStr = String.format(Locale.US, "%.6f", lat)
         val lonStr = String.format(Locale.US, "%.6f", lon)
@@ -244,7 +260,11 @@ class LocationActivity : AppCompatActivity(), LocationListener {
 
         tvLatitude.text = getString(R.string.location_lat_fmt, latStr)
         tvLongitude.text = getString(R.string.location_lon_fmt, lonStr)
-        tvAccuracy.text = getString(R.string.location_acc_fmt, accuracy)
+        tvAccuracy.text = if (location.hasAccuracy()) { //afisam precizia doar daca aceasta este disponibila
+            getString(R.string.location_acc_fmt, accuracy)
+        } else {
+            "—"
+        }
         tvLastLocationTime.text = getString(R.string.location_time_fmt, timeFormatted)
         tvMapsPreview.text = getString(R.string.location_maps_fmt, mapsLink)
 
@@ -253,46 +273,104 @@ class LocationActivity : AppCompatActivity(), LocationListener {
             .putString("last_lat", latStr)
             .putString("last_lon", lonStr)
             .putString("last_location_time", timeFormatted)
+            .putLong("last_location_timestamp", location.time)
             .putString("last_maps_link", mapsLink)
+            .putBoolean("last_location_precise", hasFineLocationPermission())
+            .putFloat("last_location_accuracy", if (location.hasAccuracy()) accuracy else -1f)
             .apply()
     }
 
     private fun loadSavedLocationPreview() {
+        if (!hasLocationPermission()) return //nu afisam locatia salvata daca nu avem permisiune
         val locationPrefs = getSharedPreferences("SafeStepLocation", MODE_PRIVATE)
+        val savedLocationPrecise = locationPrefs.getBoolean("last_location_precise", true)  //verificam tipul permisiunii cu care a fost salvata locatia
+        if (savedLocationPrecise && !hasFineLocationPermission()) return //nu afisam coordonate precise daca avem doar permisiune aproximativa
         val savedLat = locationPrefs.getString("last_lat", null)
         val savedLon = locationPrefs.getString("last_lon", null)
         val savedTime = locationPrefs.getString("last_location_time", null)
         val savedLink = locationPrefs.getString("last_maps_link", null)
+        val savedAccuracy = locationPrefs.getFloat("last_location_accuracy", -1f)
 
         if (savedLat != null && savedLon != null) {
             tvLatitude.text = getString(R.string.location_lat_fmt, savedLat)
             tvLongitude.text = getString(R.string.location_lon_fmt, savedLon)
+            tvAccuracy.text = if (savedAccuracy >= 0f) {
+                getString(R.string.location_acc_fmt, savedAccuracy)
+            } else {
+                "—"
+            }
             tvLastLocationTime.text = getString(R.string.location_time_fmt, savedTime ?: "-")
             tvMapsPreview.text = getString(R.string.location_maps_fmt, savedLink ?: "-")
         }
     }
 
     private fun updateLocationUI() {
-        if (hasLocationPermission()) {
-            tvLocationPermissionTitle.text = getString(R.string.location_perm_granted_title)
-            tvLocationPermissionTitle.setTextColor(Color.parseColor("#2E7D32"))
-            tvLocationPermissionStatus.text = getString(R.string.location_perm_granted_msg)
-            styleCard(llLocationPermissionCard, Color.parseColor("#E6F4EA"), Color.parseColor("#2E7D32"))
-            btnRequestLocationPermission.isEnabled = false
-            btnRequestLocationPermission.text = getString(R.string.btn_permission_active)
-            btnRequestLocationPermission.setTextColor(Color.WHITE)
-            btnRequestLocationPermission.alpha = 0.7f
-        } else {
-            tvLocationPermissionTitle.text = getString(R.string.location_perm_needed_title)
-            tvLocationPermissionTitle.setTextColor(Color.parseColor("#C77700"))
-            tvLocationPermissionStatus.text = getString(R.string.location_perm_needed_msg)
-            styleCard(llLocationPermissionCard, Color.parseColor("#FFF4E5"), Color.parseColor("#C77700"))
-            btnRequestLocationPermission.isEnabled = true
-            btnRequestLocationPermission.text = getString(R.string.btn_grant_permission)
-            btnRequestLocationPermission.setTextColor(Color.WHITE)
-            btnRequestLocationPermission.alpha = 1.0f
+        //actualizam aspectul cardului in functie de permisiunea acordata
+        when {
+            hasFineLocationPermission() -> {
+                tvLocationPermissionTitle.text =
+                    getString(R.string.location_perm_precise_title)
+                tvLocationPermissionTitle.setTextColor(Color.parseColor("#2E7D32"))
+
+                tvLocationPermissionStatus.text =
+                    getString(R.string.location_perm_granted_msg)
+
+                styleCard(llLocationPermissionCard,
+                    Color.parseColor("#E6F4EA"),
+                    Color.parseColor("#2E7D32"))
+            }
+
+            hasCoarseLocationPermission() -> {
+                tvLocationPermissionTitle.text =
+                    getString(R.string.location_perm_approximate_title)
+                tvLocationPermissionTitle.setTextColor(Color.parseColor("#C77700"))
+
+                tvLocationPermissionStatus.text =
+                    getString(R.string.location_perm_approximate_msg)
+
+                styleCard(llLocationPermissionCard,
+                    Color.parseColor("#FFF4E5"),
+                    Color.parseColor("#C77700"))
+            }
+
+            else -> {
+                tvLocationPermissionTitle.text =
+                    getString(R.string.location_perm_needed_title)
+                tvLocationPermissionTitle.setTextColor(Color.parseColor("#C62828"))
+
+                tvLocationPermissionStatus.text =
+                    getString(R.string.location_perm_needed_msg)
+
+                styleCard(llLocationPermissionCard,
+                    Color.parseColor("#FDECEC"),
+                    Color.parseColor("#C62828"))
+            }
         }
 
+        //actualizam butonul pentru acordarea permisiunii
+        val permissionGranted = hasLocationPermission()
+        //ascundem coordonatele afisate daca permisiunea a fost retrasa
+        val locationPrefs = getSharedPreferences("SafeStepLocation", MODE_PRIVATE)
+        val savedLocationPrecise = locationPrefs.getBoolean("last_location_precise", true)
+        //ascundem coordonatele daca permisiunea actuala nu permite afisarea lor
+        if (!permissionGranted || (savedLocationPrecise && !hasFineLocationPermission())) {
+            tvLatitude.text = getString(R.string.location_lat_fmt, "-")
+            tvLongitude.text = getString(R.string.location_lon_fmt, "-")
+            tvAccuracy.text = "—"
+            tvLastLocationTime.text = getString(R.string.location_time_fmt, "-")
+            tvMapsPreview.text = getString(R.string.location_maps_fmt, "-")
+        }
+
+        btnRequestLocationPermission.isEnabled = !permissionGranted
+        btnRequestLocationPermission.text = getString(
+            if (permissionGranted) R.string.btn_permission_active
+            else R.string.btn_grant_permission
+        )
+        btnRequestLocationPermission.setTextColor(Color.WHITE)
+        btnRequestLocationPermission.alpha =
+            if (permissionGranted) 0.7f else 1.0f
+
+        //actualizam starea serviciului GPS
         if (isGpsEnabled()) {
             tvGpsProviderStatus.text = getString(R.string.location_gps_enabled)
             tvGpsProviderStatus.setTextColor(Color.parseColor("#2E7D32"))

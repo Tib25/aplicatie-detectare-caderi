@@ -94,8 +94,10 @@
     <string name="location_title">GPS Location</string>
     <string name="location_perm_title_checking">Location permission</string>
     <string name="location_perm_status_checking">Checking location permissions...</string>
-    <string name="location_perm_granted_title">Permission granted</string>
+    <string name="location_perm_precise_title">Precise location permission</string>
+    <string name="location_perm_approximate_title">Approximate location permission</string>
     <string name="location_perm_granted_msg">The app can access GPS coordinates for emergency alerts.</string>
+    <string name="location_perm_approximate_msg">Approximate location access. For a more accurate location in an emergency, allow precise location access in settings.</string>
     <string name="location_perm_needed_title">Permission required</string>
     <string name="location_perm_needed_msg">Press the button below to allow access to GPS location.</string>
     <string name="toast_loc_perm_granted">Location permission granted!</string>

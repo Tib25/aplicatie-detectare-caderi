@@ -94,8 +94,10 @@
     <string name="location_title">Locație GPS</string>
     <string name="location_perm_title_checking">Permisiune locație</string>
     <string name="location_perm_status_checking">Se verifică permisiunile de locație...</string>
-    <string name="location_perm_granted_title">Permisiune acordată</string>
+    <string name="location_perm_precise_title">Permisiune precisă</string>
+    <string name="location_perm_approximate_title">Permisiune aproximativă</string>
     <string name="location_perm_granted_msg">Aplicația poate accesa coordonatele GPS pentru alertele de urgență.</string>
+    <string name="location_perm_approximate_msg">Acces la locația aproximativă. Pentru o localizare mai exactă în caz de urgență, permite accesul la locația precisă din setări.</string>
     <string name="location_perm_needed_title">Permisiune necesară</string>
     <string name="location_perm_needed_msg">Apasă butonul de mai jos pentru a permite accesul la locația GPS.</string>
     <string name="toast_loc_perm_granted">Permisiune acordată pentru locație!</string>
